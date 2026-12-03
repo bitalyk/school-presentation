@@ -166,12 +166,113 @@ body.cu-barem .barem { display: block; }
 .frac > span + span { align-self: stretch; padding: 0 0.2em; border-top: 1px solid currentColor; text-align: center; }
 .barem .nota { margin-top: 4mm; font-size: 9.5pt; color: var(--muted); }
 
+
+/* ---------- teze: variante, itemi cu răspuns scurt, grafice ---------- */
+.bara-test .grup { display: flex; gap: 4px; margin-right: 8px; }
+.bara-test .grup button { padding: 7px 12px; }
+.bara-test button.activ { background: var(--ink); border-color: var(--ink); color: #fff; }
+body.doar-v1 .v2, body.doar-v2 .v1 { display: none !important; }
+
+.antet .varianta {
+  display: inline-block;
+  margin-left: 2.5mm;
+  padding: 0.6mm 3mm;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: 0.2em;
+}
+.antet-mic {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 2mm;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9.5pt;
+}
+.antet-mic b { color: var(--ink); }
+
+/* subpuncte a), b), c) — completare și adevărat/fals */
+.subpuncte { margin: 1mm 0 0 11mm; padding: 0; list-style: none; }
+.subpuncte li { display: grid; grid-template-columns: 5.5mm 1fr auto; gap: 1.5mm; align-items: start; margin-top: 1.5mm; }
+.subpuncte .lit, .parti .lit { font-weight: 700; }
+.punctat {
+  display: inline-block;
+  min-width: 46mm;
+  height: 1.05em;
+  border-bottom: 1.3px dotted var(--ink);
+  vertical-align: -0.2em;
+}
+.punctat.scurt { min-width: 30mm; }
+.af { display: flex; gap: 2mm; padding-left: 2mm; }
+.af i {
+  display: grid;
+  place-items: center;
+  width: 5.8mm;
+  height: 5.8mm;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+/* corespondență: două coloane, între ele loc pentru săgeți */
+.corespondenta { display: flex; gap: 30mm; margin: 1.5mm 0 0 11mm; }
+.corespondenta ul { margin: 0; padding: 0; list-style: none; }
+.corespondenta li { display: flex; align-items: center; gap: 2.5mm; height: 5.3mm; }
+.corespondenta .st li { justify-content: space-between; width: 62mm; }
+.corespondenta li::after, .corespondenta .dr li::before {
+  content: "";
+  width: 2.2mm;
+  height: 2.2mm;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.corespondenta .dr li::after { display: none; }
+
+/* item cu grafic: răspunsurile în stânga, figura în dreapta */
+.cu-grafic { display: grid; grid-template-columns: 1fr 53mm; gap: 6mm; align-items: start; margin: 1mm 0 0 11mm; }
+.cu-grafic svg { width: 53mm; height: auto; display: block; }
+.cu-grafic .fig { margin: 0.5mm 0 0; text-align: center; color: var(--muted); font-size: 9pt; }
+.linii-rasp > div { display: flex; align-items: flex-end; gap: 2mm; height: 6.6mm; border-bottom: 1px solid var(--line); }
+.linii-rasp > div.urm { padding-left: 6mm; }
+.linii-rasp b { width: 4mm; }
+
+/* problemă cu mai multe întrebări */
+.parti { margin: 1mm 0 0 11mm; padding: 0; list-style: none; }
+.parti li { display: grid; grid-template-columns: 5mm 1fr auto; gap: 1.5mm; margin-top: 0.8mm; }
+.parti .p { color: var(--muted); font-size: 9.5pt; white-space: nowrap; }
+.scor .casuta { width: 10mm; height: 5.6mm; border: 1px solid var(--line); border-radius: 1.2mm; }
+.h4p { height: 50mm; }
+.h7p { height: 66mm; }
+.h2p.mic { height: 32mm; }
+body.teza { font-size: 10.5pt; }
+
+/* baremul tezei */
+.barem td.rasp-scurt b { font-weight: 700; color: var(--accent); }
+.barem h2 { margin: 5mm 0 2mm; font-size: 12pt; }
+.scara { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.scara th, .scara td { padding: 1.4mm 1mm; border: 1px solid var(--line); text-align: center; }
+.scara th { background: #f4f1ec; }
+.scara th:first-child { width: 24mm; text-align: left; padding-left: 2.5mm; }
+.barem ul { margin: 0; padding-left: 5mm; font-size: 10pt; }
+.barem ul li + li { margin-top: 1.2mm; }
+.barem.compact table { font-size: 10pt; }
+.barem.compact th, .barem.compact td { padding: 1.1mm 2.2mm; }
+.barem .structura td:first-child, .barem .structura td:last-child, .barem .structura th:last-child { width: 14mm; text-align: center; }
+
 @media print {
   @page { size: A4; margin: 0; }
   body { background: #fff; }
   .bara-test { display: none; }
   .coala { margin: 0; box-shadow: none; min-height: 0; height: 297mm; overflow: hidden; }
   .coala + .coala { break-before: page; }
+  .coala.barem { height: auto; min-height: 297mm; overflow: visible; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .barem tr { break-inside: avoid; }
 }
 
 @media screen and (max-width: 840px) {

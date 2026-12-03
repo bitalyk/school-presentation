@@ -101,5 +101,13 @@ window.PREZENTARI = {
       link: "prezentari/clasa-10/2-2-principiul-fundamental/index.html",
       data: "2026-11-26"
     },
+    {
+      titlu: "Teză semestrială — semestrul I",
+      capitol: "Teze semestriale (profil real)",
+      descriere: "Două variante, câte 8 itemi (30 de puncte, 90 de minute) după modelul testelor „Profil real” din manual: completare, corespondență, A/F, graficele mișcării, probleme de cinematică și dinamică. Foi A4 (câte 2 pagini pe variantă), barem și scara de notare.",
+      link: "prezentari/clasa-10/teza-semestrul-1/index.html",
+      data: "2026-12-03",
+      tip: "Teză"
+    },
   ],
 };
