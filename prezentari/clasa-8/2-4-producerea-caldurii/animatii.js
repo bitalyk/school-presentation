@@ -1,4 +1,4 @@
-/* Animațiile pentru tema 2.4 „Producerea căldurii. Moduri de transfer al căldurii”. */
+/* Animațiile pentru tema 2.4 „Producerea căldurii. Combustibili. Puterea calorică”. */
 (function () {
   "use strict";
 
@@ -518,8 +518,8 @@
         const ard = F.limita((s - 0.6) / 0.3) * F.limita((5.6 - s) / 0.5);
         foc(ctx, c.x, Y0 + 6, 70, 54, t + i, ard);
         text(ctx, c.nume, c.x, Y0 + 62, { marime: 19, culoare: CERNEALA });
-        if (u > 0.02) {
-          ctx.globalAlpha = baza * F.limita(u * 4);
+        if (u > 0.18) {
+          ctx.globalAlpha = baza * F.limita((u - 0.18) * 5);
           F.scrie(ctx, [["Q", "i"], [" = " + F.numar(c.q * u, 1) + "·10"], ["7", "sup"], [" J"]], c.x, Y0 - h - 14,
             { marime: 22, greutate: 800, align: "center", culoare: ROSU });
           ctx.globalAlpha = baza;
