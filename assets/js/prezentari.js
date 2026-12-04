@@ -40,6 +40,13 @@ window.PREZENTARI = {
       link: "prezentari/clasa-8/2-3-calduri-latente/index.html",
       data: "2026-11-26"
     },
+    {
+      titlu: "2.4. Producerea căldurii. Combustibili. Puterea calorică",
+      capitol: "Capitolul 2. Fenomene termice",
+      descriere: "Arderea (C + O₂ → CO₂ + căldură), combustibilii, puterea calorică q = Q/m cu tabelul, trei situații din viață, bara cu chibrituri (conducția), mâna deasupra flăcării, retorta cu KMnO₄ (convecția) și Soarele (radiația) — cu animații.",
+      link: "prezentari/clasa-8/2-4-producerea-caldurii/index.html",
+      data: "2026-12-04"
+    },
   ],
   "9": [
     {
