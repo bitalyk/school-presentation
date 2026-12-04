@@ -65,7 +65,8 @@
     <div class="wrap">Prezentări de fizică</div>
   </footer>
 
-  <script src="assets/js/prezentari.js"></script>
+  <!-- lista se încarcă mereu proaspătă (fără copia veche din memoria browserului) -->
+  <script>document.write('<script src="assets/js/prezentari.js?v=' + Date.now() + '"><\/script>');</script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
