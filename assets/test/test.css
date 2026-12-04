@@ -185,6 +185,11 @@ body.doar-v1 .v2, body.doar-v2 .v1 { display: none !important; }
   letter-spacing: 0;
   vertical-align: 0.2em;
 }
+.antet-dreapta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1.6mm; }
+.aprobat { margin: 0; font-size: 10pt; line-height: 1.38; }
+.aprobat .semnatura { display: inline-block; width: 30mm; border-bottom: 1px solid var(--ink); vertical-align: -0.15em; }
+.scor-total.pe-rand { grid-template-columns: repeat(4, auto); gap: 0 2mm; padding: 1.3mm 3mm; font-size: 10pt; }
+.scor-total.pe-rand .loc { width: 11mm; }
 .antet-mic {
   display: flex;
   justify-content: space-between;
@@ -249,7 +254,7 @@ body.doar-v1 .v2, body.doar-v2 .v1 { display: none !important; }
 .scor .casuta { width: 10mm; height: 5.6mm; border: 1px solid var(--line); border-radius: 1.2mm; }
 .h4p { height: 50mm; }
 .h7p { height: 66mm; }
-.h2p.mic { height: 32mm; }
+.h2p.mic { height: 31mm; }
 body.teza { font-size: 10.5pt; }
 
 /* baremul tezei */
