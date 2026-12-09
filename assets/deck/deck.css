@@ -627,3 +627,7 @@ body.turcoaz .banda { background: linear-gradient(90deg, #0b7466 0%, #2bb5a0 42%
 .legenda-test p { color: var(--warm); }
 .legenda-test div { padding-left: 2px; font-size: 19px; line-height: 1.45; }
 .legenda-test b { color: var(--warm); }
+
+/* răspunsurile de pe slide-ul final sînt ascunse pînă la parolă */
+.test h2 .arata { margin-left: 24px; font-size: 18px; vertical-align: middle; }
+body:not(.cu-raspunsuri) .raspunsuri div b { color: transparent; background: var(--line); }

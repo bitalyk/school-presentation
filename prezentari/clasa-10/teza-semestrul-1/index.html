@@ -764,6 +764,7 @@
   </p>
 </article>
 
+<script src="../../../assets/js/parola.js"></script>
 <script>
   (function () {
     var b = document.getElementById("buton-barem");
@@ -771,8 +772,11 @@
       document.body.classList.toggle("cu-barem", da);
       b.textContent = da ? "Ascunde baremul" : "Arată baremul";
     }
-    b.addEventListener("click", function () { arata(!document.body.classList.contains("cu-barem")); });
-    if (location.hash.indexOf("barem") >= 0) arata(true); // adresa …/index.html#barem deschide foile cu baremul
+    b.addEventListener("click", function () {
+      if (document.body.classList.contains("cu-barem")) arata(false);
+      else Parola.cere(function () { arata(true); }); // baremul se arată doar cu parolă
+    });
+    if (location.hash.indexOf("barem") >= 0) Parola.cere(function () { arata(true); }); // adresa …/index.html#barem deschide foile cu baremul
 
     // Varianta I / Varianta II / ambele — ce se vede pe ecran și ce se tipărește
     var butoane = document.querySelectorAll("[data-var]");
