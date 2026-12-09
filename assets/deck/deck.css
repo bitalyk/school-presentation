@@ -611,3 +611,19 @@ body.turcoaz .banda { background: linear-gradient(90deg, #0b7466 0%, #2bb5a0 42%
 .scara { display: flex; gap: 10px; margin-top: 34px; font-size: 24px; }
 .scara div { flex: 1; padding: 10px 0; border: 2px solid var(--line); border-radius: 12px; background: var(--card); text-align: center; }
 .scara div b { display: block; color: var(--warm); font-size: 30px; }
+
+/* ---------- clasa a 8-a: test pe un singur ecran, 3 coloane, itemi de 1 și 2 puncte ---------- */
+.test-pagina.trei .itemi { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.75fr)); grid-auto-flow: row; gap: 10px 14px; }
+.test-pagina.trei .itm { grid-column: span 3; }
+.test-pagina.trei .itm.doi { grid-column: span 4; }
+.test-pagina.trei .itm { padding: 6px 14px; gap: 4px; }
+.test-pagina.trei .itm p { gap: 10px; font-size: 19px; }
+.test-pagina.trei .itm .n { width: 30px; height: 30px; font-size: 16px; }
+.test-pagina.trei .itm ul { padding-left: 40px; gap: 0 14px; font-size: 18px; line-height: 1.25; }
+.test-pagina.trei .itm ul.una { grid-template-columns: 1fr; }
+.itm .pct { flex: none; margin-left: auto; align-self: flex-start; padding: 1px 10px; border: 2px solid var(--warm); border-radius: 999px; color: var(--warm); font-size: 15px; font-weight: 800; }
+.itm.doi { border-color: #e9c9b0; background: #fffaf5; }
+.legenda-test { justify-content: center; background: var(--warm-soft) !important; border-color: var(--warm-soft) !important; }
+.legenda-test p { color: var(--warm); }
+.legenda-test div { padding-left: 2px; font-size: 19px; line-height: 1.45; }
+.legenda-test b { color: var(--warm); }

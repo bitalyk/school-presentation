@@ -47,6 +47,14 @@ window.PREZENTARI = {
       link: "prezentari/clasa-8/2-4-producerea-caldurii/index.html",
       data: "2026-12-04"
     },
+    {
+      titlu: "Test. Fenomene termice (o pagină)",
+      capitol: "Capitolul 2. Fenomene termice",
+      descriere: "Test grilă pe un singur ecran 16:9, temele 2.1–2.3: 14 itemi (8 × 1 p și 6 × 2 p = 20 de puncte) — noțiuni, unități, definiții: temperatura, energia internă, cantitatea de căldură, căldura specifică, capacitatea termică, topirea, vaporizarea. Butonul (sau tasta R) arată răspunsurile.",
+      link: "prezentari/clasa-8/test-fenomene-termice/index.html",
+      data: "2026-12-09",
+      tip: "Test"
+    },
   ],
   "9": [
     {
