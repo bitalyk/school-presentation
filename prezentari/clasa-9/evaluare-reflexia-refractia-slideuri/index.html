@@ -165,7 +165,7 @@
   <!-- 12. Răspunsurile corecte -->
   <section class="slide test">
     <p class="tema">Evaluare sumativă · Reflexia și refracția luminii</p>
-    <h2>Răspunsurile corecte</h2>
+    <h2>Răspunsurile corecte <button type="button" class="buton-mic arata" id="arata">Arată răspunsurile (R)</button></h2>
     <div class="raspunsuri">
       <div><span>1</span><b>b</b></div>
       <div><span>2</span><b>c</b></div>
@@ -196,5 +196,21 @@
 </main>
 <script src="../../../assets/deck/deck.js"></script>
 <script src="figuri.js"></script>
+<script src="../../../assets/js/parola.js"></script>
+<script>
+  (function () {
+    var b = document.getElementById("arata");
+    function seteaza(da) {
+      document.body.classList.toggle("cu-raspunsuri", da);
+      b.textContent = (da ? "Ascunde" : "Arată") + " răspunsurile (R)";
+    }
+    function comuta() {
+      if (document.body.classList.contains("cu-raspunsuri")) seteaza(false);
+      else Parola.cere(function () { seteaza(true); }); // răspunsurile se arată doar cu parolă
+    }
+    b.addEventListener("click", function () { comuta(); b.blur(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "r" || e.key === "R") comuta(); });
+  })();
+</script>
 </body>
 </html>

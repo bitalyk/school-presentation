@@ -68,12 +68,17 @@
 
 </main>
 <script src="../../../assets/deck/deck.js"></script>
+<script src="../../../assets/js/parola.js"></script>
 <script>
   (function () {
     var b = document.getElementById("arata");
-    function comuta() {
-      var da = document.body.classList.toggle("cu-raspunsuri");
+    function seteaza(da) {
+      document.body.classList.toggle("cu-raspunsuri", da);
       b.textContent = (da ? "Ascunde" : "Arată") + " răspunsurile (R)";
+    }
+    function comuta() {
+      if (document.body.classList.contains("cu-raspunsuri")) seteaza(false);
+      else Parola.cere(function () { seteaza(true); }); // răspunsurile se arată doar cu parolă
     }
     b.addEventListener("click", function () { comuta(); b.blur(); });
     document.addEventListener("keydown", function (e) { if (e.key === "r" || e.key === "R") comuta(); });
