@@ -57,10 +57,18 @@ window.PREZENTARI = {
       data: "2026-11-24"
     },
     {
-      titlu: "Evaluare sumativă. Reflexia și refracția luminii",
+      titlu: "Evaluare sumativă. Reflexia și refracția luminii (o pagină)",
       capitol: "Capitolul 1. Optica geometrică",
       descriere: "Mini test pe un singur ecran 16:9: 10 itemi cu alegere multiplă, câte 1 punct — surse de lumină, umbra, viteza luminii, reflexia, oglinda plană, refracția, indicele de refracție. Butonul (sau tasta R) arată răspunsurile.",
       link: "prezentari/clasa-9/evaluare-reflexia-refractia/index.html",
+      data: "2026-12-09",
+      tip: "Test"
+    },
+    {
+      titlu: "Evaluare sumativă. Reflexia și refracția luminii (slide-uri)",
+      capitol: "Capitolul 1. Optica geometrică",
+      descriere: "Același test, cîte o întrebare pe slide, cu text mare și figuri (umbra, oglinda, aer–apă). La sfîrșit: răspunsurile corecte și scara de notare.",
+      link: "prezentari/clasa-9/evaluare-reflexia-refractia-slideuri/index.html",
       data: "2026-12-09",
       tip: "Test"
     },
