@@ -19,9 +19,24 @@
       </div>
       <div class="dreapta">
         <p class="regula">Itemii 1–8: cîte <b>1 p</b> · itemii 9–14: cîte <b>2 p</b> · total <b>20 p</b><br>Un singur răspuns corect. Scrieți pe foaie: <b>1 – a</b>, <b>2 – …</b></p>
+        <button type="button" class="buton-mic arata" id="buton-barem">Barem (B)</button>
         <button type="button" class="buton-mic arata" id="arata">Arată răspunsurile (R)</button>
       </div>
     </header>
+    <div class="barem-panou" id="barem" hidden>
+      <div class="barem-cap"><h2>Barem de corectare</h2><button type="button" class="buton-mic" id="inchide-barem">Închide ✕</button></div>
+      <table class="barem-tabel">
+        <tr><th>Itemul</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>Total</th></tr>
+        <tr><th>Răspunsul corect</th><td><b>c</b></td><td><b>a</b></td><td><b>b</b></td><td><b>d</b></td><td><b>b</b></td><td><b>c</b></td><td><b>b</b></td><td><b>a</b></td><td><b>a</b></td><td><b>d</b></td><td><b>b</b></td><td><b>c</b></td><td><b>d</b></td><td><b>a</b></td><td></td></tr>
+        <tr><th>Puncte</th><td>1 p</td><td>1 p</td><td>1 p</td><td>1 p</td><td>1 p</td><td>1 p</td><td>1 p</td><td>1 p</td><td>2 p</td><td>2 p</td><td>2 p</td><td>2 p</td><td>2 p</td><td>2 p</td><td><b>20 p</b></td></tr>
+      </table>
+      <ul class="barem-reguli">
+        <li>Itemii 1–8: răspuns corect – <b>1 punct</b>; itemii 9–14: răspuns corect – <b>2 puncte</b>.</li>
+        <li>Răspuns greșit, lipsă sau mai multe litere la același item – <b>0 puncte</b>.</li>
+      </ul>
+      <p class="barem-sub">Scara de notare (punctaj → nota):</p>
+      <div class="scara"><div>20–19 p<b>10</b></div><div>18–17 p<b>9</b></div><div>16–15 p<b>8</b></div><div>14–12 p<b>7</b></div><div>11–9 p<b>6</b></div><div>8–6 p<b>5</b></div><div>5–4 p<b>4</b></div><div>3 p<b>3</b></div><div>2 p<b>2</b></div><div>0–1 p<b>1</b></div></div>
+    </div>
     <div class="itemi">
       <div class="itm">
         <p><span class="n">1</span><span>Temperatura absolută în SI se măsoară în:</span><span class="pct">1 p</span></p>
@@ -97,7 +112,22 @@
       else Parola.cere(function () { seteaza(true); }); // răspunsurile se arată doar cu parolă
     }
     b.addEventListener("click", function () { comuta(); b.blur(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "r" || e.key === "R") comuta(); });
+
+    // baremul: un panou peste întrebări, tot cu parolă
+    var panou = document.getElementById("barem");
+    var bb = document.getElementById("buton-barem");
+    function barem(da) {
+      if (da) Parola.cere(function () { panou.hidden = false; });
+      else panou.hidden = true;
+    }
+    bb.addEventListener("click", function () { barem(panou.hidden); bb.blur(); });
+    document.getElementById("inchide-barem").addEventListener("click", function () { barem(false); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "r" || e.key === "R") comuta();
+      else if (e.key === "b" || e.key === "B") barem(panou.hidden);
+      else if (e.key === "Escape") barem(false);
+    });
   })();
 </script>
 </body>
