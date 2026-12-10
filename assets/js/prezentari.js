@@ -73,14 +73,6 @@ window.PREZENTARI = {
       tip: "Test"
     },
     {
-      titlu: "Evaluare sumativă. Reflexia și refracția luminii (slide-uri)",
-      capitol: "Capitolul 1. Optica geometrică",
-      descriere: "Același test, cîte o întrebare pe slide, cu text mare și figuri (umbra, oglinda, aer–apă). La sfîrșit: răspunsurile corecte și scara de notare.",
-      link: "prezentari/clasa-9/evaluare-reflexia-refractia-slideuri/index.html",
-      data: "2026-12-09",
-      tip: "Test"
-    },
-    {
       titlu: "§ 1. Legea atracției universale",
       capitol: "Capitolul 2. Interacțiuni prin cîmpuri",
       descriere: "Forța gravitațională, formula legii cu exemple calculate (de la două bile pînă la Soare și Pămînt) și caracteristicile forțelor gravitaționale — cu animații și cursoare pentru mase și distanță.",

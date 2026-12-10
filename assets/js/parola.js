@@ -1,7 +1,9 @@
 /*
   Parola pentru barem / răspunsuri.
   Parola nu e scrisă aici în clar, ci doar „amprenta” ei (un număr calculat din ea).
-  După o parolă corectă, nu mai e cerută din nou pînă la închiderea filei.
+  Parola se cere pe fiecare pagină de test: după o parolă corectă nu mai e cerută
+  doar pe aceeași pagină, pînă la reîncărcare. Nimic nu se păstrează în browser,
+  ca deschiderea unui test să nu le deblocheze și pe celelalte.
 */
 (function () {
   "use strict";
@@ -11,14 +13,17 @@
     for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
     return h;
   }
+  var deblocat = false; // doar pentru pagina deschisă acum
+  // ștergem marcajul vechi, care deschidea toate testele din aceeași filă
+  try { sessionStorage.removeItem("parola-raspunsuri"); } catch (e) {}
   window.Parola = {
     // cere(ok): rulează ok() doar după parola corectă
     cere: function (ok) {
-      try { if (sessionStorage.getItem("parola-raspunsuri") === "1") { ok(); return; } } catch (e) {}
+      if (deblocat) { ok(); return; }
       var p = window.prompt("Introduceți parola pentru răspunsuri:");
       if (p === null) return;
       if (amprenta(p.trim()) === AMPRENTA) {
-        try { sessionStorage.setItem("parola-raspunsuri", "1"); } catch (e) {}
+        deblocat = true;
         ok();
       } else {
         window.alert("Parolă greșită.");
