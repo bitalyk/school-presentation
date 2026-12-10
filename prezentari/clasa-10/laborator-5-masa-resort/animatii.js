@@ -38,7 +38,6 @@
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
   }
   function masaNoua() { return (140 + Math.floor(Math.random() * 121)) / 1000; }
-  function medie(a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; }
 
   const corpuri = {
     m0: { w: 42, h: 58, acasa: 470, x: 470, y: MASA - 58 },
@@ -189,7 +188,7 @@
 
   function lupa(ctx, t) {
     const ya = acY();
-    st.lupaY += (F.limita(ya, 150, 470) - st.lupaY) * 0.12;
+    st.lupaY += (F.limita(ya, 150, 420) - st.lupaY) * 0.12;
     const ly = st.lupaY;
     const MAG = 4;
     // fereastra de pe riglă și legătura cu lupa
@@ -350,39 +349,16 @@
   function scrieMesaj(t, atentie) { mesaj.textContent = t; mesaj.classList.toggle("atentie", !!atentie); }
   const nr = function (v, z) { return v === null || v === undefined ? "" : F.numar(v, z); };
 
-  function calcule() {
-    const ms = st.randuri.map(function (r) { return r.x0 !== null && r.x !== null ? (M0 * r.x) / r.x0 : null; });
-    const bune = ms.filter(function (v) { return v !== null; });
-    const med = bune.length ? medie(bune) : null;
-    const dm = ms.map(function (v) { return v !== null ? Math.abs(v - med) : null; });
-    const dmBune = dm.filter(function (v) { return v !== null; });
-    const dmed = dmBune.length ? medie(dmBune) : null;
-    return { ms: ms, med: med, dm: dm, dmed: dmed };
-  }
-
   function deseneazaTabel(nou) {
-    const c = calcule();
-    let h = "<thead><tr><th>Nr.</th><th><i>m</i><sub>0</sub>, kg</th><th><i>x</i><sub>0</sub>, m</th><th><i>x</i>, m</th>" +
-      "<th><i>m</i>, kg</th><th>Δ<i>m</i>, kg</th><th><i>ε<sub>m</sub></i></th></tr></thead><tbody>";
+    let h = "<thead><tr><th>Nr.</th><th><i>m</i><sub>0</sub>, kg</th><th><i>x</i><sub>0</sub>, m</th><th><i>x</i>, m</th></tr></thead><tbody>";
     st.randuri.forEach(function (r, i) {
       const cl = function (k) { return nou && nou.i === i && nou.k === k ? ' class="nou"' : ""; };
       h += "<tr><td>" + (i + 1) + ".</td>" +
         "<td" + cl("x0") + ">" + (r.x0 !== null ? "0,100" : "") + "</td>" +
         "<td" + cl("x0") + ">" + nr(r.x0, 3) + "</td>" +
-        "<td" + cl("x") + ">" + nr(r.x, 3) + "</td>" +
-        '<td class="calc">' + nr(c.ms[i], 3) + "</td>" +
-        '<td class="calc">' + nr(c.dm[i], 3) + "</td>" +
-        '<td class="calc">' + (c.dm[i] !== null ? F.numar((c.dm[i] / c.med) * 100, 1) + " %" : "") + "</td></tr>";
+        "<td" + cl("x") + ">" + nr(r.x, 3) + "</td></tr>";
     });
-    h += '<tr class="medii"><td colspan="4">V a l o r i &nbsp; m e d i i</td>' +
-      '<td class="calc">' + nr(c.med, 3) + '</td><td class="calc">' + nr(c.dmed, 3) + '</td><td class="barat"></td></tr></tbody>';
-    tabel.innerHTML = h;
-    const rez = $("rezultat");
-    if (c.med !== null) {
-      rez.innerHTML = "Rezultatul final: <span class=\"nw\"><i>m</i> = (<i>m</i><sub>med</sub> ± Δ<i>m</i><sub>med</sub>) = (" +
-        F.numar(c.med, 3) + " ± " + F.numar(c.dmed, 3) + ") kg</span>, &nbsp;<span class=\"nw\"><i>ε</i><sub>med</sub> = " +
-        F.numar((c.dmed / c.med) * 100, 1) + " %</span>";
-    } else rez.innerHTML = "&nbsp;";
+    tabel.innerHTML = h + "</tbody>";
   }
 
   $("citeste").addEventListener("click", function () {
@@ -401,11 +377,6 @@
     deseneazaTabel({ i: i, k: cheie });
     if (oscileaza) scrieMesaj("Atenție: resortul încă oscila — citirea poate fi greșită. Așteptați să se oprească.", true);
     else scrieMesaj((cheie === "x0" ? "x₀" : "x") + " = " + F.numar(val, 3) + " m, trecut în rândul " + (i + 1) + ".");
-  });
-  $("calcule").addEventListener("click", function () {
-    this.blur();
-    const da = document.body.classList.toggle("cu-calcule");
-    this.textContent = da ? "Ascunde calculele" : "Arată calculele";
   });
   $("sterge").addEventListener("click", function () {
     this.blur();

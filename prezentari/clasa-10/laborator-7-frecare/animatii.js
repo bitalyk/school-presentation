@@ -516,40 +516,20 @@
     // ---------- tabel ----------
     const mesaj = $("mesaj-2");
     function scrieMesaj(t, atentie) { mesaj.textContent = t; mesaj.classList.toggle("atentie", !!atentie); }
-    function calc(rand) {
-      const mu = rand.map(function (r) { return r.H / r.L; });
-      if (!mu.length) return null;
-      const med = medie(mu);
-      const dmu = mu.map(function (v) { return Math.abs(v - med); });
-      const dmed = medie(dmu);
-      return { mu: mu, med: med, dmu: dmu, dmed: dmed, eps: dmed / med };
-    }
     function tabel(nou) {
-      let h = '<colgroup><col style="width: 25%">' + '<col style="width: 10.7%">'.repeat(7) + "</colgroup>" +
-        "<thead><tr><th>tipul suprafețelor în contact</th><th><i>H</i>, m</th><th><i>L</i>, m</th><th><i>μ</i></th>" +
-        "<th><i>μ</i><sub>med</sub></th><th>Δ<i>μ</i></th><th>Δ<i>μ</i><sub>med</sub></th><th><i>ε</i><sub><i>μ</i> med</sub></th></tr></thead><tbody>";
-      const rez = [];
+      let h = '<colgroup><col style="width: 46%"><col style="width: 27%"><col style="width: 27%"></colgroup>' +
+        "<thead><tr><th>tipul suprafețelor în contact</th><th><i>H</i>, m</th><th><i>L</i>, m</th></tr></thead><tbody>";
       SUPR.forEach(function (sup, gi) {
-        const d = st.date[gi], c = calc(d);
+        const d = st.date[gi];
         for (let r = 0; r < 3; r++) {
           const x = d[r];
           const nouCl = nou && nou[0] === gi && nou[1] === r ? ' class="nou"' : "";
           h += "<tr" + (gi === st.sup ? ' class="grup-activ"' : "") + ">";
           if (r === 0) h += '<td class="eticheta" rowspan="3">' + sup.et + "</td>";
-          h += "<td" + nouCl + ">" + (x ? F.numar(x.H, 3) : "") + "</td><td" + nouCl + ">" + (x ? F.numar(x.L, 3) : "") + "</td>";
-          h += '<td class="calc">' + (x ? F.numar(c.mu[r], 3) : "") + "</td>";
-          if (r === 0) h += '<td class="calc" rowspan="3">' + (c ? F.numar(c.med, 3) : "") + "</td>";
-          h += '<td class="calc">' + (x ? F.numar(c.dmu[r], 3) : "") + "</td>";
-          if (r === 0) {
-            h += '<td class="calc" rowspan="3">' + (c ? F.numar(c.dmed, 3) : "") + "</td>";
-            h += '<td class="calc" rowspan="3">' + (c ? F.numar(c.eps * 100, 1) + " %" : "") + "</td>";
-          }
-          h += "</tr>";
+          h += "<td" + nouCl + ">" + (x ? F.numar(x.H, 3) : "") + "</td><td" + nouCl + ">" + (x ? F.numar(x.L, 3) : "") + "</td></tr>";
         }
-        if (c) rez.push('<span class="nw">' + sup.et + ": <i>μ</i> = (" + F.numar(c.med, 3) + " ± " + F.numar(c.dmed, 3) + "), <i>ε</i> = " + F.numar(c.eps * 100, 1) + " %</span>");
       });
       $("tabel-2").innerHTML = h + "</tbody>";
-      $("rezultat-2").innerHTML = rez.length ? "Rezultatul final: " + rez.join("; ") : "&nbsp;";
     }
 
     function dinNou(t) {
@@ -598,11 +578,6 @@
         tabel();
         dinNou("Corpul a fost așezat pe fața: " + SUPR[st.sup].nume + ".");
       });
-    });
-    $("calcule").addEventListener("click", function () {
-      this.blur();
-      const da = document.body.classList.toggle("cu-calcule");
-      this.textContent = da ? "Ascunde calculele" : "Arată calculele";
     });
     $("sterge").addEventListener("click", function () {
       this.blur();
