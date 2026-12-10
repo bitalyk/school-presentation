@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluare sumativă nr. 1 (ecran 16:9) — Fizică, clasa a 10-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body class="rosu" data-inapoi="../../../clasa-10/index.html" data-inapoi-text="Clasa a 10-a">
+<main class="stage">
+
+  <!-- Toate cele 4 probleme pe un singur ecran 16:9 -->
+  <section class="slide test-pagina probleme">
+    <header>
+      <div>
+        <p class="tema">Fizică · Clasa a 10-a · Capitolul 1</p>
+        <h2>Evaluare sumativă nr. 1</h2>
+      </div>
+      <div class="dreapta">
+        <p class="regula">4 probleme · <b>2 + 2 + 3 + 3 = 10 p</b> · se consideră <i class="m">g</i> = 9,8 m/s²<br>Scrieți: datele, unitățile în SI, formulele, calculele, răspunsul</p>
+        <button type="button" class="buton-mic arata" id="buton-barem">Barem (B)</button>
+        <button type="button" class="buton-mic arata" id="arata">Arată răspunsurile (R)</button>
+      </div>
+    </header>
+
+    <div class="barem-panou" id="barem" hidden>
+      <div class="barem-cap"><h2>Barem de corectare</h2><button type="button" class="buton-mic" id="inchide-barem">Închide ✕</button></div>
+      <div class="barem-probleme">
+        <div>
+          <h3><span class="n">1</span>2 p</h3>
+          <p><span>Distanța în următoarele 3 ore: <i>s</i><sub>2</sub> = <i>v</i><sub>2</sub><i>t</i><sub>2</sub> = 50 km/h · 3 h = 150 km</span><b>1 p</b></p>
+          <p><span>Viteza medie: <i>v</i><sub>med</sub> = (<i>s</i><sub>1</sub> + <i>s</i><sub>2</sub>) / (<i>t</i><sub>1</sub> + <i>t</i><sub>2</sub>)<br>= (153 km + 150 km) / (3 h + 3 h)</span><b>1 p</b></p>
+          <p class="rasp">Răspuns: <i>v</i><sub>med</sub> = 50,5 km/h (≈ 14 m/s)</p>
+        </div>
+        <div>
+          <h3><span class="n">2</span>2 p</h3>
+          <p><span>Relația: <i>v</i> = <i>ωr</i> ⇒ <i>ω</i> = <i>v</i>/<i>r</i></span><b>1 p</b></p>
+          <p><span>Calculul: <i>ω</i> = 1,95 m/s / 0,5 m = 3,9 rad/s</span><b>1 p</b></p>
+          <p class="rasp">Răspuns: <i>ω</i> = 3,9 rad/s</p>
+        </div>
+        <div>
+          <h3><span class="n">3</span>3 p</h3>
+          <p><span>Legile mișcării: <i>v<sub>y</sub></i> = <i>v</i><sub>0</sub> − <i>gt</i>; &nbsp;<i>y</i> = <i>v</i><sub>0</sub><i>t</i> − <i>gt</i><sup>2</sup>/2</span><b>1 p</b></p>
+          <p><span>Timpul și înălțimea: <i>t</i> = (<i>v</i><sub>0</sub> − <i>v</i>)/<i>g</i>;<br><i>h</i> = <i>v</i><sub>0</sub><i>t</i> − <i>gt</i><sup>2</sup>/2 = (<i>v</i><sub>0</sub><sup>2</sup> − <i>v</i><sup>2</sup>)/(2<i>g</i>)</span><b>1 p</b></p>
+          <p><span>Calculul: <i>t</i> = (30 − 10)/9,8 s ≈ 2,04 s;<br><i>h</i> = (30<sup>2</sup> − 10<sup>2</sup>)/(2 · 9,8) m ≈ 40,8 m</span><b>1 p</b></p>
+          <p class="rasp">Răspuns: <i>h</i> ≈ 40,8 m (cu <i>g</i> = 10 m/s²: <i>h</i> = 40 m — se acceptă)</p>
+        </div>
+        <div>
+          <h3><span class="n">4</span>3 p</h3>
+          <p><span>Accelerația: <i>a</i> = (<i>v</i> − <i>v</i><sub>0</sub>)/<i>t</i> = (20 m/s − 0)/10 s = 2 m/s²</span><b>1 p</b></p>
+          <p><span>În SI: <i>v</i>′ = 108 km/h = 108 000 m / 3600 s = 30 m/s</span><b>1 p</b></p>
+          <p><span>Timpul: <i>t</i>′ = <i>v</i>′/<i>a</i> = 30 m/s / 2 m/s² = 15 s</span><b>1 p</b></p>
+          <p class="rasp">Răspuns: <i>a</i> = 2 m/s²; &nbsp;<i>t</i>′ = 15 s</p>
+        </div>
+      </div>
+      <p class="barem-nota">O altă cale corectă de rezolvare se punctează integral. Pentru un rezultat corect fără unități de măsură
+        sau cu o greșeală de calcul se acordă cel mult punctele pentru formule.</p>
+    </div>
+
+    <div class="itemi">
+      <div class="itm problema">
+        <div class="cap"><span class="n">1</span><span class="pct">2 p</span></div>
+        <p class="enunt">
+          Un motociclist în primele 3&nbsp;ore a parcurs 153&nbsp;km, iar în următoarele 3&nbsp;ore s-a deplasat cu viteza de
+          50&nbsp;km/h. Care este viteza medie a motociclistului pe întreaga distanță?
+        </p>
+        <svg class="desen" viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="46" cy="104" r="26"/><circle cx="154" cy="104" r="26"/>
+          <circle cx="46" cy="104" r="5" class="plin"/><circle cx="154" cy="104" r="5" class="plin"/>
+          <path d="M46 104 L84 72 L124 72 L154 104 M124 72 L140 44 L156 44 M74 64 L112 64"/>
+          <rect x="82" y="78" width="40" height="24" rx="6" class="plin"/><path d="M84 104 L30 110" class="subtire"/>
+          <circle cx="100" cy="26" r="11" class="plin"/><path d="M100 38 L108 64 M104 46 L132 50"/>
+          <path d="M6 132 L194 132" class="sol"/>
+        </svg>
+        <p class="raspuns">Răspuns: <i>v</i><sub>med</sub> = 50,5 km/h (≈ 14 m/s)</p>
+      </div>
+      <div class="itm problema">
+        <div class="cap"><span class="n">2</span><span class="pct">2 p</span></div>
+        <p class="enunt">
+          Viteza liniară a punctelor de la marginea unei roți cu raza 0,5&nbsp;m este de 1,95&nbsp;m/s. Cu ce este egală
+          viteza unghiulară a roții?
+        </p>
+        <svg class="desen" viewBox="0 0 200 150" aria-hidden="true">
+          <circle cx="96" cy="78" r="56"/><circle cx="96" cy="78" r="7" class="plin"/>
+          <path d="M96 78 L96 22 M96 78 L144 106 M96 78 L48 106" class="subtire"/>
+          <path d="M96 78 L152 78" class="raza"/>
+          <text x="118" y="70">r</text>
+          <path d="M160 40 A 78 78 0 0 1 172 96"/><path d="M164 90 L172 98 L178 86" class="cap-sageata"/>
+          <text x="176" y="58">ω</text>
+          <circle cx="152" cy="78" r="5" class="plin"/>
+          <path d="M152 78 L152 128" class="viteza"/><path d="M146 118 L152 130 L158 118" class="viteza"/>
+          <text x="160" y="128" class="v">v</text>
+        </svg>
+        <p class="raspuns">Răspuns: <i>ω</i> = 3,9 rad/s</p>
+      </div>
+      <div class="itm problema">
+        <div class="cap"><span class="n">3</span><span class="pct">3 p</span></div>
+        <p class="enunt">
+          Un corp este aruncat vertical în sus cu viteza inițială de 30&nbsp;m/s. La ce înălțime viteza lui va deveni egală
+          cu 10&nbsp;m/s?
+        </p>
+        <svg class="desen" viewBox="0 0 200 150" aria-hidden="true">
+          <path d="M20 136 L180 136" class="sol"/>
+          <circle cx="78" cy="120" r="13" class="plin"/>
+          <path d="M78 104 L78 40" class="viteza"/><path d="M70 52 L78 38 L86 52" class="viteza"/>
+          <text x="88" y="64" class="v">v₀</text>
+          <circle cx="140" cy="40" r="13" class="gol"/>
+          <path d="M120 40 L160 40 M140 136 L140 60" class="subtire"/>
+          <text x="150" y="98">h</text>
+        </svg>
+        <p class="raspuns">Răspuns: <i>h</i> ≈ 40,8 m</p>
+      </div>
+      <div class="itm problema">
+        <div class="cap"><span class="n">4</span><span class="pct">3 p</span></div>
+        <p class="enunt">
+          Un automobil, pornind din repaus, atinge viteza de 20&nbsp;m/s în timp de 10&nbsp;s. Care a fost accelerația
+          automobilului? Peste cât timp de la începutul mișcării viteza lui ar fi devenit egală cu 108&nbsp;km/h?
+        </p>
+        <svg class="desen" viewBox="0 0 200 150" aria-hidden="true">
+          <path d="M30 104 L30 82 L64 76 L84 54 L140 54 L162 76 L190 82 L190 104 Z" class="caroserie"/>
+          <path d="M92 60 L92 76 M88 76 L156 76"/>
+          <circle cx="64" cy="106" r="15" class="plin"/><circle cx="160" cy="106" r="15" class="plin"/>
+          <path d="M6 66 L22 66 M2 84 L20 84 M8 100 L22 100" class="subtire"/>
+          <path d="M70 30 L150 30" class="viteza"/><path d="M140 22 L152 30 L140 38" class="viteza"/>
+          <text x="104" y="22" class="v">a</text>
+          <path d="M6 124 L194 124" class="sol"/>
+        </svg>
+        <p class="raspuns">Răspuns: <i>a</i> = 2 m/s²; &nbsp;<i>t</i>′ = 15 s</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="../../../assets/js/parola.js"></script>
+<script>
+  (function () {
+    var b = document.getElementById("arata");
+    function seteaza(da) {
+      document.body.classList.toggle("cu-raspunsuri", da);
+      b.textContent = (da ? "Ascunde" : "Arată") + " răspunsurile (R)";
+    }
+    function comuta() {
+      if (document.body.classList.contains("cu-raspunsuri")) seteaza(false);
+      else Parola.cere(function () { seteaza(true); }); // răspunsurile se arată doar cu parolă
+    }
+    b.addEventListener("click", function () { comuta(); b.blur(); });
+
+    // baremul: un panou peste probleme, tot cu parolă
+    var panou = document.getElementById("barem");
+    var bb = document.getElementById("buton-barem");
+    function barem(da) {
+      if (da) Parola.cere(function () { panou.hidden = false; });
+      else panou.hidden = true;
+    }
+    bb.addEventListener("click", function () { barem(panou.hidden); bb.blur(); });
+    document.getElementById("inchide-barem").addEventListener("click", function () { barem(false); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "r" || e.key === "R") comuta();
+      else if (e.key === "b" || e.key === "B") barem(panou.hidden);
+      else if (e.key === "Escape") barem(false);
+    });
+    if (location.hash === "#barem") barem(true); // …/index.html#barem deschide baremul, după parolă
+  })();
+</script>
+</body>
+</html>

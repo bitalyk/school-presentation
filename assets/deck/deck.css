@@ -651,3 +651,36 @@ body:not(.cu-raspunsuri) .raspunsuri div b { color: transparent; background: var
 .barem-reguli b { color: var(--warm); }
 .barem-sub { margin: 0; font-size: 22px; color: var(--muted); }
 .barem-panou .scara { margin-top: 0; }
+
+/* ---------- clasa a 10-a: evaluare cu probleme pe un singur ecran 16:9 (2 × 2) ---------- */
+.test-pagina.probleme .tema, .test-pagina.probleme .regula { white-space: nowrap; }
+.test-pagina.probleme .itemi { grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 20px 24px; }
+.itm.problema { display: grid; grid-template-columns: 1fr 200px; grid-template-rows: auto 1fr auto; gap: 8px 20px; justify-content: stretch; padding: 16px 26px 16px; }
+.problema .cap { display: flex; align-items: center; gap: 14px; }
+.problema .cap .n { width: 42px; height: 42px; font-size: 22px; }
+.problema .pct { margin-left: 0; align-self: center; font-size: 17px; }
+.itm.problema p { display: block; margin: 0; }
+.problema .enunt { grid-column: 1; font-size: 28px; font-weight: 600; line-height: 1.4; }
+.problema .raspuns { grid-column: 1 / -1; justify-self: start; visibility: hidden; padding: 3px 14px; border-radius: 10px; background: #d9f2df; font-size: 24px; font-weight: 700; }
+.cu-raspunsuri .problema .raspuns { visibility: visible; }
+.problema .raspuns i, .barem-probleme i { font-family: var(--serif); font-size: 1.08em; font-weight: 400; }
+/* desenele din dreapta fiecărei probleme */
+.problema .desen { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 200px; height: 150px; fill: none; stroke: var(--warm); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.problema .desen .plin { fill: var(--warm); stroke: none; }
+.problema .desen .gol { stroke-width: 3; stroke-dasharray: 5 5; }
+.problema .desen .subtire { stroke-width: 2.5; stroke: var(--muted); stroke-dasharray: 6 6; }
+.problema .desen .raza { stroke: var(--ink); stroke-width: 2.5; }
+.problema .desen .sol { stroke: #cfd4dc; stroke-width: 6; }
+.problema .desen .viteza { stroke: #2f7fd6; stroke-width: 4.5; }
+.problema .desen .caroserie { fill: var(--warm-soft); }
+.problema .desen text { fill: var(--ink); stroke: none; font: italic 400 26px var(--serif); }
+.problema .desen text.v { fill: #2f7fd6; }
+/* baremul cu etapele rezolvării, pe două coloane */
+.barem-probleme { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; min-height: 0; }
+.barem-probleme > div { padding: 12px 18px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); }
+.barem-probleme h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--warm); font-size: 22px; }
+.barem-probleme h3 .n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--warm); color: #fff; font-size: 17px; }
+.barem-probleme p { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 6px 0; font-size: 21px; line-height: 1.4; }
+.barem-probleme p b { flex: none; color: var(--warm); }
+.barem-probleme p.rasp { display: block; margin-top: 10px; font-weight: 700; color: #1f7a3a; }
+.barem-nota { margin: 0; font-size: 18px; color: var(--muted); }

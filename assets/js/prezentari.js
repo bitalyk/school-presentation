@@ -111,6 +111,14 @@ window.PREZENTARI = {
       tip: "Test"
     },
     {
+      titlu: "Evaluare sumativă nr. 1 (ecran 16:9)",
+      capitol: "Capitolul 1",
+      descriere: "Aceleași 4 probleme (2 + 2 + 3 + 3 = 10 puncte) pe un singur ecran 16:9, pentru proiector sau tablă interactivă. Butonul (tasta R) arată răspunsurile, butonul Barem (tasta B) deschide etapele rezolvării — ambele cu parolă.",
+      link: "prezentari/clasa-10/evaluare-sumativa-1-ecran/index.html",
+      data: "2026-12-10",
+      tip: "Test"
+    },
+    {
       titlu: "2.1. Principiul inerției. Sisteme de referință inerțiale",
       capitol: "Unitatea II. Dinamica",
       descriere: "Bila pe lână, carton și sticlă, concluzia lui Galilei cu căruciorul, firul tăiat, inerția, principiul inerției și discul rotitor: sistem inerțial și neinerțial — cu animații.",
