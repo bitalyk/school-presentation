@@ -675,6 +675,27 @@ body:not(.cu-raspunsuri) .raspunsuri div b { color: transparent; background: var
 .problema .desen .caroserie { fill: var(--warm-soft); }
 .problema .desen text { fill: var(--ink); stroke: none; font: italic 400 26px var(--serif); }
 .problema .desen text.v { fill: #2f7fd6; }
+/* motocicleta de la problema 1 */
+.desen.moto .roata { stroke: var(--ink); stroke-width: 6; }
+.desen.moto .janta { stroke: #9aa1ad; stroke-width: 2.5; }
+.desen.moto .metal { stroke: #9aa1ad; stroke-width: 3.5; }
+.desen.moto .metal.gros { stroke-width: 5; }
+.desen.moto .brat { stroke: #6b7280; stroke-width: 5; }
+.desen.moto .teava { stroke: #9aa1ad; stroke-width: 4; }
+.desen.moto .teava.gros { stroke-width: 7; }
+.desen.moto .aripa { stroke-width: 4.5; }
+.desen.moto .cadru { stroke-width: 4; }
+.desen.moto .motor { fill: #5b616e; stroke: none; }
+.desen.moto .aripioare { stroke: #8b919d; stroke-width: 2; }
+.desen.moto .luciu { stroke: #fff; stroke-width: 2.5; opacity: 0.7; }
+.desen.moto .inchis { fill: var(--ink); stroke: none; }
+.desen.moto .far { fill: #ffe9a8; stroke-width: 2.5; }
+.desen.moto .ghidon { stroke: var(--ink); stroke-width: 4; }
+.desen.moto .pilot { stroke: #3d4452; }
+.desen.moto .picior { stroke-width: 9; }
+.desen.moto .trunchi { stroke-width: 13; }
+.desen.moto .brat-p { stroke-width: 7; }
+.desen.moto .viziera { fill: #bfe0f5; stroke: none; }
 /* baremul cu etapele rezolvării, pe două coloane */
 .barem-probleme { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; min-height: 0; }
 .barem-probleme > div { padding: 12px 18px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); }
