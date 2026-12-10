@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucrarea de laborator nr. 7 (simulare) — Fizică, clasa a 10-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body class="turcoaz" data-inapoi="../../../clasa-10/index.html" data-inapoi-text="Clasa a 10-a">
+<main class="stage">
+
+  <!-- 1. Pe suprafața orizontală: dinamometrul (pașii 1–2) -->
+  <section class="slide simulare">
+    <p class="tema">Lucrarea de laborator nr. 7 · simulare · 1. Pe suprafața orizontală</p>
+    <h2>Studiul legilor frecării</h2>
+    <div class="coloane">
+      <canvas id="sim-orizontal" data-w="920" data-h="600" aria-label="Corp de lemn tras pe masă cu un dinamometru"></canvas>
+      <div class="sim-panou">
+        <ol class="pasi">
+          <li>Puneți corpul paralelipipedic în mișcare pe suprafața orizontală a mesei. Forța care se opune mișcării
+            este localizată <span class="completare" data-r="la suprafața de contact dintre corp și masă"></span> și este
+            orientată <span class="completare" data-r="opus vitezei corpului"></span>.</li>
+          <li>Trageți uniform corpul pe o suprafață orizontală cu ajutorul unui dinamometru. Cum se modifică indicațiile
+            dinamometrului dacă peste corp se plasează pe rând masele marcate?</li>
+        </ol>
+        <p class="sim-nota">Trageți de inelul dinamometrului sau apăsați <b>Trage uniform</b>. Mâna nu trage niciodată
+          perfect uniform, de aceea indicația oscilează puțin — notați valoarea medie.</p>
+        <div class="sim-butoane">
+          <button type="button" class="buton-mic principal" id="trage-uniform">Trage uniform</button>
+          <button type="button" class="buton-mic" id="noteaza">Notează indicația</button>
+          <button type="button" class="buton-mic" id="pune-masa">+ 100 g</button>
+          <button type="button" class="buton-mic" id="ia-masa">− 100 g</button>
+          <button type="button" class="buton-mic" id="inapoi">Înapoi la start</button>
+        </div>
+        <p class="sim-mesaj" id="mesaj-1" aria-live="polite"></p>
+        <table class="tabel-lab mare" id="tabel-1"></table>
+        <div class="sim-butoane"><button type="button" class="buton-mic" id="concluzie">Arată răspunsurile</button></div>
+        <p class="rezultat-lab concluzie-lab" id="text-concluzie">
+          Indicațiile dinamometrului cresc: cu cât corpul apasă mai tare pe masă, cu atât forța de frecare este mai mare
+          (<span class="nw"><i>F</i><sub>fr</sub> = <i>μN</i></span>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Planul înclinat: H, L și μ = H / L (pașii 3–9) -->
+  <section class="slide simulare">
+    <p class="tema">Lucrarea de laborator nr. 7 · simulare · 2. Pe planul înclinat</p>
+    <h2>Determinarea coeficientului de frecare la alunecare</h2>
+    <div class="coloane">
+      <canvas id="sim-plan" data-w="860" data-h="712" aria-label="Scândură înclinată cu un corp de lemn care alunecă"></canvas>
+      <div class="sim-panou compact">
+        <ol class="pasi">
+          <li>Ridicați încet capătul scândurii (trageți de mâner sau țineți apăsat <b>▲</b>), ciocănind ușor, până când
+            corpul începe să alunece <b>uniform</b>.</li>
+          <li>Apăsați <b>Măsoară H și L</b>, apoi <b>Din nou</b>. Câte 3 măsurări pentru fiecare suprafață;
+            <span class="nw"><i class="m">μ</i> = <i class="m">H</i>&thinsp;/&thinsp;<i class="m">L</i></span>.</li>
+        </ol>
+        <div class="sim-butoane" id="suprafete">
+          <button type="button" class="buton-mic activ" data-s="0">lemn-lemn (S₁)</button>
+          <button type="button" class="buton-mic" data-s="1">lemn-lemn (S₂ &lt; S₁)</button>
+          <button type="button" class="buton-mic" data-s="2">lemn-hârtie abrazivă</button>
+        </div>
+        <div class="sim-butoane">
+          <button type="button" class="buton-mic" id="ridica">▲ Ridică</button>
+          <button type="button" class="buton-mic" id="coboara">▼ Coboară</button>
+          <button type="button" class="buton-mic activ" id="ciocaneste">Ciocănește ușor: da</button>
+          <button type="button" class="buton-mic principal" id="masoara">Măsoară H și L</button>
+          <button type="button" class="buton-mic" id="din-nou">Din nou</button>
+        </div>
+        <p class="sim-mesaj" id="mesaj-2" aria-live="polite"></p>
+        <table class="tabel-lab" id="tabel-2"></table>
+        <div class="sim-butoane">
+          <button type="button" class="buton-mic" id="calcule">Arată calculele</button>
+          <button type="button" class="buton-mic" id="sterge">Șterge tabelul</button>
+          <button type="button" class="buton-mic" id="valori-reale">Valorile reale</button>
+        </div>
+        <p class="rezultat-lab mic" id="rezultat-2"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="animatii.js"></script>
+</body>
+</html>

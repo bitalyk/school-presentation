@@ -147,6 +147,22 @@ window.PREZENTARI = {
       data: "2026-12-10"
     },
     {
+      titlu: "Lucrarea de laborator nr. 5. Determinarea masei unui corp cu ajutorul unui resort",
+      capitol: "Lucrări de laborator (simulări)",
+      descriere: "Simulare interactivă: corpurile se atârnă de resort cu mouse-ul sau cu degetul, alungirea se citește la lupă, cu o mică eroare întâmplătoare, ca la un elev real (paralaxa, resortul care încă oscilează). Tabelul măsurărilor se completează singur; calculele m = m₀x/x₀, erorile și masa reală apar la buton.",
+      link: "prezentari/clasa-10/laborator-5-masa-resort/index.html",
+      data: "2026-12-10",
+      tip: "Simulare"
+    },
+    {
+      titlu: "Lucrarea de laborator nr. 7. Studiul legilor frecării și determinarea coeficientului de frecare la alunecare",
+      capitol: "Lucrări de laborator (simulări)",
+      descriere: "Simulare interactivă în 2 slide-uri: corpul tras pe masă cu dinamometrul (cu mase marcate de 100 g) și planul înclinat, ridicat încet, ciocănind ușor, până când corpul alunecă uniform. H și L se măsoară cu o mică eroare; μ = H/L pentru trei suprafețe, cu erorile și valorile reale la buton.",
+      link: "prezentari/clasa-10/laborator-7-frecare/index.html",
+      data: "2026-12-10",
+      tip: "Simulare"
+    },
+    {
       titlu: "Teză semestrială — semestrul I",
       capitol: "Teze semestriale (profil real)",
       descriere: "Două variante, câte 8 itemi (30 de puncte, 90 de minute) după modelul testelor „Profil real” din manual: completare, corespondență, A/F, graficele mișcării, probleme de cinematică și dinamică. Foi A4 (câte 2 pagini pe variantă), barem și scara de notare.",

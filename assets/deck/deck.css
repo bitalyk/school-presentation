@@ -705,3 +705,45 @@ body:not(.cu-raspunsuri) .raspunsuri div b { color: transparent; background: var
 .barem-probleme p b { flex: none; color: var(--warm); }
 .barem-probleme p.rasp { display: block; margin-top: 10px; font-weight: 700; color: #1f7a3a; }
 .barem-nota { margin: 0; font-size: 18px; color: var(--muted); }
+
+/* ---------- lucrări de laborator: simulare interactivă + tabelul măsurărilor ---------- */
+.slide.simulare { padding: 26px 56px 60px; }
+.simulare h2 { margin: 0 0 14px; font-size: 38px; }
+.simulare .coloane { grid-template-columns: auto 1fr; gap: 30px; align-items: start; }
+.simulare canvas { border-radius: 18px; }
+.sim-panou { display: flex; flex-direction: column; gap: 11px; min-width: 0; font-size: 19px; line-height: 1.36; }
+.sim-panou .pasi li + li { margin-top: 3px; }
+.sim-butoane { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-butoane .buton-mic { padding: 5px 14px; font-size: 17px; }
+.buton-mic.principal { background: var(--warm); border-color: var(--warm); color: #fff; }
+.buton-mic.principal:hover { filter: brightness(1.08); }
+.sim-mesaj { min-height: 1.36em; font-size: 18px; font-weight: 600; color: var(--warm); }
+.sim-mesaj.atentie { color: #c2410c; }
+.tabel-lab { width: 100%; border-collapse: collapse; background: var(--card); font-size: 17px; text-align: center; font-variant-numeric: tabular-nums; }
+.tabel-lab th, .tabel-lab td { height: 30px; padding: 3px 5px; border: 1.5px solid var(--line); }
+.tabel-lab th { background: var(--warm-soft); font-weight: 700; line-height: 1.15; }
+.tabel-lab th i, .tabel-lab td i, .rezultat-lab i, .sim-nota i { font-family: var(--serif); font-size: 1.1em; font-weight: 400; }
+.tabel-lab td.eticheta { font-weight: 600; line-height: 1.2; }
+.tabel-lab tr.medii td { background: #f4f7f7; font-weight: 700; letter-spacing: 0.02em; }
+.tabel-lab tr.grup-activ td.eticheta { background: var(--warm-soft); color: var(--warm); }
+.tabel-lab td.barat { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)); }
+.tabel-lab td.nou { animation: celula-noua 1.6s ease-out; }
+@keyframes celula-noua { from { background: #ffe98a; } to { background: transparent; } }
+body:not(.cu-calcule) .tabel-lab .calc { color: transparent; }
+.rezultat-lab { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.5; }
+body:not(.cu-calcule) .rezultat-lab { visibility: hidden; }
+.sim-nota { margin: 0; font-size: 16px; line-height: 1.4; color: var(--muted); }
+.tabel-lab.mare { font-size: 20px; }
+.tabel-lab.mare th, .tabel-lab.mare td { height: 38px; }
+.tabel-lab th.coloana-activa { background: var(--warm); color: #fff; }
+/* golurile din caiet: se completează când se arată răspunsurile */
+.completare { display: inline-block; min-width: 150px; border-bottom: 2px solid var(--muted); line-height: 1.1; }
+.cu-concluzie .completare { min-width: 0; border-bottom-color: var(--warm); }
+.cu-concluzie .completare::after { content: attr(data-r); color: var(--warm); font-weight: 700; }
+.concluzie-lab { color: var(--warm); }
+body:not(.cu-concluzie) .concluzie-lab { visibility: hidden; }
+.sim-panou.compact { gap: 9px; font-size: 17px; }
+.sim-panou.compact .tabel-lab { table-layout: fixed; font-size: 16px; }
+.sim-panou.compact .tabel-lab th, .sim-panou.compact .tabel-lab td { height: 27px; padding: 2px 4px; }
+.sim-panou.compact .tabel-lab td.eticheta { font-size: 15px; }
+.rezultat-lab.mic { font-size: 16px; line-height: 1.45; }

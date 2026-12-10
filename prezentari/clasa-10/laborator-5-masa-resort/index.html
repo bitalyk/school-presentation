@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucrarea de laborator nr. 5 (simulare) — Fizică, clasa a 10-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body class="turcoaz" data-inapoi="../../../clasa-10/index.html" data-inapoi-text="Clasa a 10-a">
+<main class="stage">
+
+  <section class="slide simulare">
+    <p class="tema">Lucrarea de laborator nr. 5 · simulare</p>
+    <h2>Determinarea masei unui corp cu ajutorul unui resort</h2>
+    <div class="coloane">
+      <canvas id="sim-resort" data-w="660" data-h="716" aria-label="Stativ cu resort, riglă și două corpuri care se pot agăța de resort"></canvas>
+      <div class="sim-panou">
+        <ol class="pasi">
+          <li>Trageți corpul de <b>100&nbsp;g</b> pe cârligul resortului, așteptați să se oprească și apăsați
+            <b>Citește alungirea</b> — aceasta este <i class="m">x</i><sub>0</sub>.</li>
+          <li>Atârnați corpul cu masa necunoscută și citiți alungirea <i class="m">x</i>.</li>
+          <li>Repetați de 5 ori. Masa corpului: <span class="nw"><i class="m">m</i> = <i class="m">m</i><sub>0</sub>·<i class="m">x</i>&thinsp;/&thinsp;<i class="m">x</i><sub>0</sub></span>.</li>
+        </ol>
+        <div class="sim-butoane">
+          <button type="button" class="buton-mic principal" id="citeste">Citește alungirea</button>
+          <button type="button" class="buton-mic" id="calcule">Arată calculele</button>
+          <button type="button" class="buton-mic" id="sterge">Șterge tabelul</button>
+          <button type="button" class="buton-mic" id="alt-corp">Alt corp</button>
+          <button type="button" class="buton-mic" id="masa-reala">Masa reală</button>
+        </div>
+        <p class="sim-mesaj" id="mesaj" aria-live="polite"></p>
+        <table class="tabel-lab mare" id="tabel"></table>
+        <p class="rezultat-lab" id="rezultat"></p>
+        <p class="sim-nota">
+          Ca la un elev real, fiecare citire are o mică eroare întâmplătoare: ochiul nu este exact în dreptul acului
+          (paralaxa), iar resortul încă mai oscilează dacă citim prea devreme. Cea mai mică diviziune a riglei: 1&nbsp;mm.
+          Eroarea relativă: <span class="nw"><i>ε</i><sub>med</sub> = Δ<i>m</i><sub>med</sub>&thinsp;/&thinsp;<i>m</i><sub>med</sub></span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="animatii.js"></script>
+</body>
+</html>
