@@ -16,7 +16,6 @@
   const K = 19.6;           // N/m — constanta elastică a resortului (necunoscută elevilor)
   const M0 = 0.1;           // kg — corpul cu masa cunoscută
   const ZETA = 0.1;         // amortizarea oscilațiilor
-  const SIGMA = 0.0009;     // m — abaterea tipică a unei citiri (ochiul nu e exact în dreptul acului)
   const RANDURI = 5;
 
   // ---------- geometria desenului (pixeli) ----------
@@ -32,10 +31,10 @@
   const RJOS = Y0 + 20 * CM + 12;   // capătul de jos al riglei
   const LX = 540, LR = 100;         // lupa
 
-  function gauss() {
-    let u = 0;
-    while (!u) u = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
+  // eroarea „elevului”: fiecare valoare trecută în tabel e mai mare sau mai mică cu 1–5 %, la întâmplare
+  function cuEroare(v) {
+    const p = 0.01 + Math.random() * 0.04;
+    return v * (1 + (Math.random() < 0.5 ? -p : p));
   }
   function masaNoua() { return (140 + Math.floor(Math.random() * 121)) / 1000; }
 
@@ -237,9 +236,8 @@
     const yt = ly + LR + 32;
     const oscileaza = st.agatat && Math.abs(st.v) > 0.004;
     if (st.citire && st.citire.tip === st.agatat) {
-      const mm = Math.round(st.citire.val * 1000);
       const nume = st.citire.tip === "m0" ? [["x", "i"], ["0", "sub"]] : [["x", "i"]];
-      F.scrie(ctx, nume.concat([[" = " + mm + " mm = " + F.numar(mm / 1000, 3) + " m"]]), LX, yt, { marime: 21, align: "center", culoare: ROSU });
+      F.scrie(ctx, nume.concat([[" = " + F.numar(st.citire.val, 4) + " m"]]), LX, yt, { marime: 21, align: "center", culoare: ROSU });
     }
     const stare = !st.agatat ? "" : oscileaza ? "resortul oscilează…" : "în echilibru";
     if (stare) {
@@ -355,8 +353,8 @@
       const cl = function (k) { return nou && nou.i === i && nou.k === k ? ' class="nou"' : ""; };
       h += "<tr><td>" + (i + 1) + ".</td>" +
         "<td" + cl("x0") + ">" + (r.x0 !== null ? "0,100" : "") + "</td>" +
-        "<td" + cl("x0") + ">" + nr(r.x0, 3) + "</td>" +
-        "<td" + cl("x") + ">" + nr(r.x, 3) + "</td></tr>";
+        "<td" + cl("x0") + ">" + nr(r.x0, 4) + "</td>" +
+        "<td" + cl("x") + ">" + nr(r.x, 4) + "</td></tr>";
     });
     tabel.innerHTML = h + "</tbody>";
   }
@@ -364,7 +362,7 @@
   $("citeste").addEventListener("click", function () {
     this.blur();
     if (!st.agatat) { scrieMesaj("Mai întâi atârnați un corp de resort."); return; }
-    const val = Math.max(0, Math.round((st.y + gauss() * SIGMA) * 1000) / 1000);
+    const val = Math.round(cuEroare(st.y) * 10000) / 10000;   // 4 zecimale: 0,1 mm
     st.citire = { val: val, tip: st.agatat };
     const cheie = st.agatat === "m0" ? "x0" : "x";
     const i = st.randuri.findIndex(function (r) { return r[cheie] === null; });
@@ -376,7 +374,7 @@
     st.randuri[i][cheie] = val;
     deseneazaTabel({ i: i, k: cheie });
     if (oscileaza) scrieMesaj("Atenție: resortul încă oscila — citirea poate fi greșită. Așteptați să se oprească.", true);
-    else scrieMesaj((cheie === "x0" ? "x₀" : "x") + " = " + F.numar(val, 3) + " m, trecut în rândul " + (i + 1) + ".");
+    else scrieMesaj((cheie === "x0" ? "x₀" : "x") + " = " + F.numar(val, 4) + " m, trecut în rândul " + (i + 1) + ".");
   });
   $("sterge").addEventListener("click", function () {
     this.blur();

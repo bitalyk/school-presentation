@@ -18,10 +18,10 @@
   const SANS = "'Fizica Sans', system-ui, sans-serif";
   const G = 9.8;
 
-  function gauss() {
-    let u = 0;
-    while (!u) u = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
+  // eroarea „elevului”: fiecare valoare trecută în tabel e mai mare sau mai mică cu 1–5 %, la întâmplare
+  function cuEroare(v) {
+    const p = 0.01 + Math.random() * 0.04;
+    return v * (1 + (Math.random() < 0.5 ? -p : p));
   }
   function medie(a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; }
   function aleator(a, b) { return a + Math.random() * (b - a); }
@@ -280,8 +280,8 @@
     $("noteaza").addEventListener("click", function () {
       this.blur();
       if (st.istoric.length < 20) { scrieMesaj("Mai întâi trageți corpul uniform, apoi notați indicația dinamometrului."); return; }
-      // valoarea medie din ultima secundă, citită la jumătate de diviziune (0,05 N)
-      const v = Math.round(medie(st.istoric.map(function (p) { return p[1]; })) * 20) / 20;
+      // valoarea medie din ultima secundă, cu eroarea de 1–5 % a elevului
+      const v = Math.round(cuEroare(medie(st.istoric.map(function (p) { return p[1]; }))) * 100) / 100;
       st.note[st.n] = v;
       tabel(st.n);
       scrieMesaj("Notat: F = " + F.numar(v, 2) + " N" + (st.n ? " (cu " + st.n * 100 + " g pe corp)." : " (corpul singur)."));
@@ -312,7 +312,6 @@
     const S0 = 0.66;            // unde e pus corpul (m de la capătul de jos)
     const SMIN = 0.045;         // opritorul
     const V_LENT = 0.035;       // m/s — alunecarea lentă, uniformă, când ciocănim
-    const SIG = 0.0012;         // m — eroarea de citire a riglei
     const SUPR = [
       { nume: "lemn-lemn (S₁)", et: "lemn-lemn (S<sub>1</sub>)", mu: MU_LEMN, h: 44, abraziv: false },
       { nume: "lemn-lemn (S₂ < S₁)", et: "lemn-lemn (S<sub>2</sub>&lt;S<sub>1</sub>)", mu: MU_LEMN, h: 80, abraziv: false },
@@ -325,7 +324,6 @@
       s: S0, v: 0,
       sup: 0,
       ciocan: true,
-      delta: 0,                 // cât de devreme / târziu „vede” elevul că pornește corpul
       pornit: false, misca: false, jos: false, acc: 0,
       ridica: 0,                // +1 / −1 cât timp e ținut apăsat un buton
       coboaraTot: false,
@@ -334,8 +332,6 @@
       date: [[], [], []],
       real: false,
     };
-    function delta() { st.delta = gauss() * 0.035; }
-    delta();
 
     function unghi() { return Math.asin(F.limita(st.Hm / LS, 0, 0.99)); }
     function pas(dt) {
@@ -343,7 +339,7 @@
       if (st.coboaraTot) { st.Hm = Math.max(0, st.Hm - 0.35 * dt); if (st.Hm === 0) st.coboaraTot = false; }
       const sup = SUPR[st.sup];
       const a = unghi(), tg = Math.tan(a);
-      const prag = st.ciocan ? sup.mu * (1 + st.delta) : sup.mu * 1.35 * (1 + st.delta / 2);
+      const prag = st.ciocan ? sup.mu : sup.mu * 1.35;   // fără ciocănit corpul pornește abia la frecarea de repaus
       const n = 8, h = dt / n;
       st.acc = G * (Math.sin(a) - sup.mu * Math.cos(a));
       for (let i = 0; i < n; i++) {
@@ -537,7 +533,6 @@
       st.s = S0; st.v = 0;
       st.pornit = false; st.misca = false; st.jos = false;
       st.masura = null;
-      delta();
       scrieMesaj(t || "");
     }
 
@@ -548,8 +543,8 @@
         return;
       }
       const a = unghi();
-      const Hm = Math.round((LS * Math.sin(a) + gauss() * SIG) * 1000) / 1000;
-      const Lm = Math.round((LS * Math.cos(a) + gauss() * SIG) * 1000) / 1000;
+      const Hm = Math.round(cuEroare(LS * Math.sin(a)) * 1000) / 1000;
+      const Lm = Math.round(cuEroare(LS * Math.cos(a)) * 1000) / 1000;
       st.masura = { H: Hm, L: Lm };
       const d = st.date[st.sup];
       if (d.length >= 3) {

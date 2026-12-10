@@ -149,7 +149,7 @@ window.PREZENTARI = {
     {
       titlu: "Lucrarea de laborator nr. 5. Determinarea masei unui corp cu ajutorul unui resort",
       capitol: "Lucrări de laborator (simulări)",
-      descriere: "Simulare interactivă: corpurile se atârnă de resort cu mouse-ul sau cu degetul, alungirea se citește la lupă, cu o mică eroare întâmplătoare, ca la un elev real (paralaxa, resortul care încă oscilează). Simularea dă doar datele (m₀, x₀, x) în tabelul măsurărilor; masa și erorile le calculează elevii în caiet. Masa reală apare la buton, pentru verificare.",
+      descriere: "Simulare interactivă: corpurile se atârnă de resort cu mouse-ul sau cu degetul, alungirea se citește la lupă; fiecare valoare trecută în tabel are o eroare întâmplătoare de 1–5 %, ca la un elev real (paralaxa, resortul care încă oscilează). Simularea dă doar datele (m₀, x₀, x) în tabelul măsurărilor; masa și erorile le calculează elevii în caiet. Masa reală apare la buton, pentru verificare.",
       link: "prezentari/clasa-10/laborator-5-masa-resort/index.html",
       data: "2026-12-10",
       tip: "Simulare"
@@ -157,7 +157,7 @@ window.PREZENTARI = {
     {
       titlu: "Lucrarea de laborator nr. 7. Studiul legilor frecării și determinarea coeficientului de frecare la alunecare",
       capitol: "Lucrări de laborator (simulări)",
-      descriere: "Simulare interactivă în 2 slide-uri: corpul tras pe masă cu dinamometrul (cu mase marcate de 100 g) și planul înclinat, ridicat încet, ciocănind ușor, până când corpul alunecă uniform. H și L se măsoară cu o mică eroare și se trec în tabel pentru trei suprafețe; μ, valorile medii și erorile le calculează elevii în caiet. Valorile reale apar la buton, pentru verificare.",
+      descriere: "Simulare interactivă în 2 slide-uri: corpul tras pe masă cu dinamometrul (cu mase marcate de 100 g) și planul înclinat, ridicat încet, ciocănind ușor, până când corpul alunecă uniform. H, L și indicațiile dinamometrului se trec în tabel cu o eroare întâmplătoare de 1–5 % pentru trei suprafețe; μ, valorile medii și erorile le calculează elevii în caiet. Valorile reale apar la buton, pentru verificare.",
       link: "prezentari/clasa-10/laborator-7-frecare/index.html",
       data: "2026-12-10",
       tip: "Simulare"
