@@ -125,6 +125,20 @@ window.PREZENTARI = {
       data: "2026-11-26"
     },
     {
+      titlu: "2.3. Principiul acțiunii și reacțiunii",
+      capitol: "Unitatea II. Dinamica",
+      descriere: "De la m₁a₁ = m₂a₂ la F⃗₁₂ = –F⃗₂₁ (cărucioarele cu magneți), corpul pe burete: acțiunea și reacțiunea, proprietățile forțelor de interacțiune și cele trei principii ale dinamicii — cu animații.",
+      link: "prezentari/clasa-10/2-3-actiune-reactiune/index.html",
+      data: "2026-12-10"
+    },
+    {
+      titlu: "2.4. Atracția universală",
+      capitol: "Unitatea II. Dinamica",
+      descriere: "Luna „cade” spre Pământ, legea atracției universale, constanta gravitațională (Cavendish), câmpul gravitațional și intensitatea lui, accelerația g la înălțimea h, sateliții artificiali — cu animații.",
+      link: "prezentari/clasa-10/2-4-atractia-universala/index.html",
+      data: "2026-12-10"
+    },
+    {
       titlu: "Teză semestrială — semestrul I",
       capitol: "Teze semestriale (profil real)",
       descriere: "Două variante, câte 8 itemi (30 de puncte, 90 de minute) după modelul testelor „Profil real” din manual: completare, corespondență, A/F, graficele mișcării, probleme de cinematică și dinamică. Foi A4 (câte 2 pagini pe variantă), barem și scara de notare.",

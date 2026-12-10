@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.3. Principiul acțiunii și reacțiunii — Fizică, clasa a 10-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body class="turcoaz" data-inapoi="../../../clasa-10/index.html" data-inapoi-text="Clasa a 10-a">
+<main class="stage">
+
+  <!-- 1. Titlu -->
+  <section class="slide titlu" aria-label="Titlu">
+    <div class="banda">
+      <span class="cap">Unitatea</span><span class="cap-nr">II</span><span class="cap-titlu">DINAMICA</span>
+    </div>
+    <div class="titlu-text">
+      <p class="tema-nr">2.3</p>
+      <h1 class="lung">Principiul acțiunii<br>și reacțiunii</h1>
+      <p class="clasa">Fizică · Clasa a 10-a</p>
+    </div>
+    <canvas id="a-titlu" data-w="560" data-h="560" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- 2. De la m1a1 = m2a2 la F12 = −F21 -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.3 · Principiul acțiunii și reacțiunii</p>
+    <h2>Forțele cu care interacționează două corpuri</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Se știe că la interacțiune corpurile acționează cu forțe unul asupra altuia. Există vreo relație între aceste
+          forțe, iar dacă există, atunci care este ea?
+        </p>
+        <p>Să pornim de la relația (2.2) dintre masele corpurilor și accelerațiile obținute de acestea în urma interacțiunii:</p>
+        <div class="formula mica cu-nr">
+          <span class="frac"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span> =
+          <span class="frac"><span><i>a</i><sub>2</sub></span><span><i>a</i><sub>1</sub></span></span>,&nbsp; sau&nbsp;
+          <i>m</i><sub>1</sub><i>a</i><sub>1</sub> = <i>m</i><sub>2</sub><i>a</i><sub>2</sub>.<span class="nr">(2.8)</span>
+        </div>
+        <p>
+          Din experimentul reprezentat în figura 2.5 se poate vedea că vectorii accelerațiilor
+          <i class="m vec">a</i><sub>1</sub> și <i class="m vec">a</i><sub>2</sub> au sensuri opuse, de aceea, trecând
+          de la relația scalară (2.8) la relația vectorială, avem
+        </p>
+        <div class="formula mica cu-nr">
+          <i>m</i><sub>1</sub><i class="vec">a</i><sub>1</sub> = –<i>m</i><sub>2</sub><i class="vec">a</i><sub>2</sub>.<span class="nr">(2.9)</span>
+        </div>
+        <p>
+          În conformitate cu principiul fundamental (2.6), produsul
+          <span class="nw"><i class="m">m</i><sub>1</sub><i class="m vec">a</i><sub>1</sub> = <i class="m vec">F</i><sub>12</sub></span>
+          este forța care acționează asupra corpului 1 din partea corpului 2. Respectiv,
+          <span class="nw"><i class="m">m</i><sub>2</sub><i class="m vec">a</i><sub>2</sub> = <i class="m vec">F</i><sub>21</sub></span>
+          este forța ce acționează asupra corpului 2 din partea corpului 1, prin urmare, relația (2.9) ia forma
+        </p>
+        <div class="formula mica cu-nr">
+          <i class="vec">F</i><sub>12</sub> = –<i class="vec">F</i><sub>21</sub>.<span class="nr">(2.10)</span>
+        </div>
+        <p>
+          Aceasta este expresia matematică a principiului al treilea al dinamicii, numit și <b>principiul acțiunii și
+          reacțiunii</b>.
+        </p>
+        <div class="retine" data-titlu="Principiul acțiunii și reacțiunii">
+          <b>Două corpuri acționează unul asupra altuia cu forțe egale în modul, situate pe aceeași dreaptă-suport și
+          orientate în sensuri opuse.</b>
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-forte" data-w="680" data-h="640"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Exemplul cu buretele (fig. 2.10): acțiunea și reacțiunea -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.3 · Principiul acțiunii și reacțiunii</p>
+    <h2>Acțiunea și reacțiunea</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>Pentru a ilustra acest principiu, analizăm următorul exemplu.</p>
+        <div class="retine experiment" data-titlu="Exemplu">
+          Un corp de forma unui paralelipiped este așezat pe un burete aflat pe o masă (fig.&nbsp;2.10,&nbsp;<i>a</i>). Asupra
+          corpului acționează forța de greutate <i class="m vec">G</i> datorită atracției exercitate de Pământ, corpul
+          aflându-se în repaus.
+        </div>
+        <p>
+          Asupra lui acționează vertical în sus o forță <i class="m vec">F</i><sub>cb</sub> din partea buretelui, astfel
+          încât (fig.&nbsp;2.10,&nbsp;<i>b</i>)
+        </p>
+        <div class="formula mica"><i class="vec">G</i> + <i class="vec">F</i><sub>cb</sub> = 0.</div>
+        <p>
+          Se observă că buretele este deformat, deci asupra lui acționează o forță <i class="m vec">F</i><sub>bc</sub>
+          exercitată de corpul așezat pe el. Aceste forțe, <i class="m vec">F</i><sub>cb</sub> și
+          <i class="m vec">F</i><sub>bc</sub>, satisfac relația (2.10), adică
+        </p>
+        <div class="formula mica"><i class="vec">F</i><sub>cb</sub> = –<i class="vec">F</i><sub>bc</sub>.</div>
+        <div class="retine">
+          Forța aplicată buretelui este numită, de obicei, <b>acțiune</b>, iar cea exercitată de burete asupra corpului
+          a fost numită <b>reacțiune</b>.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-burete" data-w="600" data-h="560"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Ce trebuie menționat despre forțele de interacțiune; cele trei principii -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.3 · Principiul acțiunii și reacțiunii</p>
+    <h2>Proprietățile forțelor de interacțiune</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <div class="retine">
+          <span class="titlu-retine">În legătură cu principiul acțiunii și reacțiunii trebuie menționate următoarele:</span>
+          <ol class="puncte">
+            <li>Forțele de interacțiune dintre două corpuri au întotdeauna <b>aceeași natură fizică</b>: ambele forțe de
+              acțiune și de reacțiune sunt condiționate de deformările corpurilor ce interacționează.</li>
+            <li>Forțele de interacțiune se aplică <b>la corpuri diferite</b> și, prin urmare, nu se pot echilibra între ele.</li>
+            <li>Forțele de interacțiune apar <b>simultan</b>.</li>
+          </ol>
+        </div>
+        <p>
+          Cele trei principii ale dinamicii formulate mai sus nu sunt independente, ci constituie un sistem integru de
+          principii interdependente. Justețea acestor principii este confirmată de faptul că rezultatele obținute pe
+          baza lor pentru sisteme mecanice concrete corespund realității.
+        </p>
+        <div class="retine" data-titlu="Cele trei principii ale dinamicii">
+          <ol class="puncte">
+            <li><b>Principiul inerției:</b> dacă alte corpuri nu acționează asupra corpului,
+              <span class="nw"><i class="m vec">v</i> = const.</span></li>
+            <li><b>Principiul fundamental:</b>
+              <span class="nw"><i class="m">m</i><i class="m vec">a</i> = <i class="m vec">F</i>.</span></li>
+            <li><b>Principiul acțiunii și reacțiunii:</b>
+              <span class="nw"><i class="m vec">F</i><sub>12</sub> = –<i class="m vec">F</i><sub>21</sub>.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-proprietati" data-w="600" data-h="640"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="animatii.js"></script>
+</body>
+</html>
