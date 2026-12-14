@@ -35,6 +35,14 @@ for pn,top in [(23,158.7),(28,766.8),(31,654.7),(33,712.6)]:
 # Raport p.33: instituția
 txt(33,85.2,104.8,12,INST_ORAS)
 
+# Profesor-mentor: Postolachi V.
+MENT='Postolachi V.'
+txt(9,150,118.0,11,MENT)
+for pn in range(10,19): txt(pn,150,90.4,11,MENT)
+for pn,top in [(1,643.2),(5,624.6),(32,613.3)]: txt(pn,85.2,top,14,MENT)
+txt(33,85.2,120.7,12,MENT)
+txt(24,136.1,187.3,12,MENT); txt(29,136.1,154.4,12,MENT)
+
 # Pagina 8: secțiunea C rescrisă (masculin + nume + instituție)
 paras=[
  (96.4, 'Studentul '+STUD+' a efectuat stagiul de practică de inițiere la '+INST_ORAS+' în perioada 30.11.2026–05.12.2026. Pe parcursul practicii a dat dovadă de disciplină, punctualitate și responsabilitate, a respectat regulamentul intern al instituției și normele de securitate și sănătate în muncă.', 4),
