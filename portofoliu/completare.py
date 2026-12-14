@@ -46,7 +46,7 @@ txt(24,136.1,187.3,12,MENT); txt(29,136.1,154.4,12,MENT)
 # Pagina 8: secțiunea C rescrisă (masculin + nume + instituție)
 paras=[
  (96.4, 'Studentul '+STUD+' a efectuat stagiul de practică de inițiere la '+INST_ORAS+' în perioada 30.11.2026–05.12.2026. Pe parcursul practicii a dat dovadă de disciplină, punctualitate și responsabilitate, a respectat regulamentul intern al instituției și normele de securitate și sănătate în muncă.', 4),
- (163.8,'Studentul s-a familiarizat cu documentele școlare și cu proiectarea didactică la fizică, a asistat la 10 lecții de fizică în clasele a VI-a – a X-a, pe care le-a analizat în fișele de asistență, a studiat proiectarea de lungă durată și un proiect didactic de scurtă durată. Analizele realizate sunt corecte, argumentate și demonstrează capacitatea de a observa structura lecției, metodele și mijloacele didactice utilizate.', 5),
+ (163.8,'Studentul s-a familiarizat cu documentele școlare și cu proiectarea didactică la fizică, a asistat la 7 lecții de fizică în clasele a X-a – a XII-a, pe care le-a analizat în fișele de asistență, a studiat proiectarea de lungă durată și un proiect didactic de scurtă durată. Analizele realizate sunt corecte, argumentate și demonstrează capacitatea de a observa structura lecției, metodele și mijloacele didactice utilizate.', 5),
  (247.05,'În relațiile cu elevii și cu cadrele didactice a fost politicos, comunicativ și deschis la recomandări. A manifestat interes pentru profesia de profesor de fizică, pentru experimentul didactic și pentru utilizarea tehnologiilor digitale la lecții. Recomandăm continuarea formării competențelor de proiectare și de conducere a lecției în cadrul practicii pedagogice următoare.', 4),
 ]
 L,R,IND,LEAD,FS=85.2,552.6,113.5,15.85,12
@@ -142,11 +142,4 @@ def p3(c):
         c.drawString(111.5,H-(169.7+13.75*(i+1))+3.3,n)
 ops.setdefault(2,[]).append(p3)
 
-r=PdfReader(SRC); wr=PdfWriter()
-for i,page in enumerate(r.pages):
-    if i in ops:
-        buf=io.BytesIO(); c=canvas.Canvas(buf,pagesize=(float(page.mediabox.width),float(page.mediabox.height)))
-        for f in ops[i]: f(c)
-        c.save(); buf.seek(0); page.merge_page(PdfReader(buf).pages[0])
-    wr.add_page(page)
-wr.write(OUT)
+exec(open(__file__.replace('completare.py','fise.py')).read())
