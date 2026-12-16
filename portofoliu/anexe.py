@@ -4,6 +4,8 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
+from reportlab.platypus import Image
+from PIL import Image as PILImage
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
@@ -37,7 +39,7 @@ def caracteristica(nume,m):  # m=True masculin
       'A asistat la lecțiile de fizică în clasele de liceu, a completat cu atenție fișele de asistență, evidențiind structura lecției, metodele și mijloacele didactice utilizate. A studiat curriculumul la disciplina Fizică. Astronomie, documentele școlare și proiectarea didactică, a observat elevii la lecții și în pauze și a elaborat caracteristica psihopedagogică a unui elev. Analizele realizate sunt argumentate și demonstrează spirit de observație.',
       'A stabilit relații bune cu elevii și cu cadrele didactice, a fost politicoasă, receptivă la sfaturi și interesată de profesia de profesor. Recomandăm dezvoltarea în continuare a competențelor de comunicare și de conducere a clasei în cadrul practicii pedagogice următoare.']
     p+=[Paragraph(t,BODY) for t in txt]
-    p+=[Spacer(1,14),Paragraph('<b>Nota propusă pentru activitatea din perioada practicii:</b> ________________',LEFT),Spacer(1,30)]
+    p+=[Spacer(1,36)]
     sig=[['Directorul instituției:','____________________','____________________'],
          ['Directorul adjunct pentru instruire:','____________________','____________________'],
          ['Profesorul-mentor:','Postolachi V.','____________________']]
@@ -52,15 +54,16 @@ def foto_page(first,caps):
     p=[]
     if first: p+=[Paragraph('FOTOGRAFII DIN PERIOADA PRACTICII',TIT),Paragraph('<i>(la lecțiile de fizică, în fața instituției etc.)</i>',S(alignment=TA_CENTER,fontSize=11)),Spacer(1,14)]
     else: p+=[Spacer(1,8)]
-    h=300 if first else 320
+    h=280 if first else 300
     for cap in caps:
-        t=Table([[Paragraph('locul pentru fotografie',S(alignment=TA_CENTER,textColor=colors.grey,fontSize=11))]],colWidths=[440],rowHeights=[h])
-        t.setStyle(TableStyle([('BOX',(0,0),(-1,-1),0.8,colors.grey),('VALIGN',(0,0),(-1,-1),'MIDDLE')]))
-        p+=[t,Paragraph(cap,S(alignment=TA_CENTER,fontSize=11)),Spacer(1,10)]
+        f,cap=cap
+        iw,ih=PILImage.open(f).size; sc=min(440/iw,h/ih)
+        p+=[Image(f,width=iw*sc,height=ih*sc),Spacer(1,4),Paragraph(cap,S(alignment=TA_CENTER,fontSize=11)),Spacer(1,12)]
     return p
 
 story=caracteristica('Proca Vitalie',True)+caracteristica('Rudacov Nadejda',False)
-story+=foto_page(True,[f'{INST}, str. Iablocikin 2, mun. Chișinău','Clădirea liceului'])+[PageBreak()]
-story+=foto_page(False,['La lecția de fizică','În sala de clasă'])
+story+=foto_page(True,[('/tmp/claude-0/s/223747275681/scratchpad/img/01_15306244486.jpg',f'Clădirea în care activează {INST}, str. Gh. Iablocichin 2/1, mun. Chișinău'),('/tmp/claude-0/s/223747275681/scratchpad/img/38_SIGLA_LTE_white.png',f'Sigla {INST.replace("Liceul","Liceului")}')])+[PageBreak()]
+story+=foto_page(False,[('/tmp/claude-0/s/223747275681/scratchpad/img/05_news_1998817963265267bdd.jpg','Activitate într-o sală de studii a instituției'),('/tmp/claude-0/s/223747275681/scratchpad/img/13_news_727551795772843f2a8.jpg','Prezentare în sala de conferințe a instituției')])
+story+=[Spacer(1,6),Paragraph('<i>Sursa fotografiilor: usem.md (site-ul Universității de Studii Europene din Moldova, fondatoarea liceului)</i>',S(alignment=TA_CENTER,fontSize=9,leading=11))]
 doc=SimpleDocTemplate(sys.argv[1],pagesize=A4,leftMargin=57,rightMargin=57,topMargin=50,bottomMargin=50,title='Anexe la portofoliu – caracteristici și fotografii')
 doc.build(story)
