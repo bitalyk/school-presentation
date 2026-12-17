@@ -147,6 +147,14 @@ window.PREZENTARI = {
       data: "2026-12-10"
     },
     {
+      titlu: "Evaluare sumativă nr. 2. Dinamica (profil umanist, test grilă)",
+      capitol: "Unitatea II. Dinamica",
+      descriere: "Test grilă pe un singur ecran 16:9, după proiectarea de lungă durată (clasa a X-a, profil umanist): 14 itemi, 8 × 1 p + 6 × 2 p = 20 de puncte — unități de măsură, legea lui Hooke, forța de frecare, cele trei principii ale dinamicii, atracția universală și două calcule simple. Răspunsurile (tasta R) și baremul cu scara de notare (tasta B) se deschid cu parolă.",
+      link: "prezentari/clasa-10/test-dinamica-umanist/index.html",
+      data: "2026-12-17",
+      tip: "Test"
+    },
+    {
       titlu: "Lucrarea de laborator nr. 5. Determinarea masei unui corp cu ajutorul unui resort",
       capitol: "Lucrări de laborator (simulări)",
       descriere: "Simulare interactivă: corpurile se atârnă de resort cu mouse-ul sau cu degetul, alungirea se citește la lupă; fiecare valoare trecută în tabel are o eroare întâmplătoare de 1–5 %, ca la un elev real (paralaxa, resortul care încă oscilează). Simularea dă doar datele (m₀, x₀, x) în tabelul măsurărilor; masa și erorile le calculează elevii în caiet. Masa reală apare la buton, pentru verificare.",
