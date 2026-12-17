@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>§ 3. Cîmpul gravitațional — Fizică, clasa a 9-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body class="roz" data-inapoi="../../../clasa-9/index.html" data-inapoi-text="Clasa a 9-a">
+<main class="stage">
+
+  <!-- 1. Titlu -->
+  <section class="slide titlu" aria-label="Titlu">
+    <div class="banda">
+      <span class="cap">Capitolul</span><span class="cap-nr">2</span><span class="cap-titlu">INTERACȚIUNI PRIN CÎMPURI</span>
+    </div>
+    <div class="titlu-text">
+      <p class="tema-nr">§ 3</p>
+      <h1>Cîmpul gravitațional</h1>
+      <p class="clasa">Fizică · Clasa a 9-a</p>
+    </div>
+    <canvas id="a-titlu" data-w="560" data-h="560" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- 2. Ce este cîmpul gravitațional -->
+  <section class="slide lectie mare-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Cum se atrag corpurile aflate la distanță?</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Faptul că toate corpurile din Univers se atrag între ele, <b>nefiind în contact direct</b>, sugerează ideea
+          că această interacțiune are loc printr-o formă deosebită a materiei. Fiecare corp, avînd masă, dă naștere
+          în spațiul din jurul său acestei forme a materiei.
+        </p>
+        <div class="retine definitie">
+          Forma de existență a materiei din jurul tuturor corpurilor din natură prin intermediul căreia se realizează
+          atracția gravitațională se numește <b><i>cîmp gravitațional</i></b>.
+        </div>
+        <p>
+          Prin urmare, orice corp din natură atrage alt corp <b>datorită cîmpului său gravitațional</b>. Corpul mic,
+          cu ajutorul căruia „simțim” cîmpul într-un punct, se numește <b>corp de probă</b>.
+        </p>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-camp" data-w="640" data-h="600"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Intensitatea cîmpului gravitațional -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Intensitatea cîmpului gravitațional</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>Pentru caracterizarea cîmpului și acțiunii sale s-a introdus o mărime fizică de bază:</p>
+        <div class="retine definitie">
+          Mărimea fizică vectorială egală numeric cu forța cu care cîmpul gravitațional acționează asupra unității de
+          masă a unui corp de probă aflat în punctul dat se numește <b><i>intensitatea cîmpului gravitațional</i></b>.
+        </div>
+        <p>
+          Dacă cîmpul este creat de un corp cu masa <i class="m">M</i>, iar la distanța <i class="m">r</i> de centrul
+          lui se află un corp de probă cu masa <i class="m">m</i>, atunci
+          <span class="nw"><i class="m">F</i> = <i class="m">γ</i><i class="m">Mm</i>/<i class="m">r</i><sup>2</sup></span> (1) și
+        </p>
+        <div class="formula mica cu-nr">
+          <i class="vec">g</i> = <span class="frac"><span><i class="vec">F</i></span><span><i>m</i></span></span>,<span class="nr">(2)</span>
+        </div>
+        <div class="formula mica cu-nr">
+          <i>g</i> = <i>γ</i><span class="frac"><span><i>M</i></span><span><i>r</i><sup>2</sup></span></span>.<span class="nr">(3)</span>
+        </div>
+        <div class="retine">
+          Intensitatea se exprimă în <b>N/kg</b>. Ea <b>nu depinde de masa corpului de probă</b>, ci de masa
+          <i class="m">M</i> a corpului care creează cîmpul și de distanța <i class="m">r</i> pînă la centrul lui.
+          Vectorul <i class="m vec">g</i> este orientat <b>spre centrul corpului</b> care creează cîmpul.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-intensitate" class="interactiv" data-w="640" data-h="560"></canvas>
+        <div class="controale">
+          <div class="control">
+            <button type="button" class="buton-mic" id="masa-proba">Masa corpului de probă: <i class="m">m</i></button>
+          </div>
+        </div>
+        <p class="indiciu"><b>Trageți corpul de probă</b> mai aproape sau mai departe de corpul <i class="m">M</i>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Liniile de cîmp (fig. 1) -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Liniile cîmpului gravitațional</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Cîmpul gravitațional din jurul unui corp <b>nu este uniform</b>: el e mai puternic în apropierea corpului și
+          scade în intensitate pe măsură ce ne îndepărtăm de corp (fig. 1, a). Cîmpul poate fi reprezentat geometric nu
+          numai prin vectori, ci și prin <b>linii de cîmp</b> (fig. 1, b).
+        </p>
+        <div class="retine">
+          <b class="titlu-retine">Liniile cîmpului gravitațional al unui corp sferic:</b>
+          <ul class="puncte">
+            <li><b>forma</b> – drepte care pornesc din toate părțile și converg spre centrul corpului;</li>
+            <li><b>sensul</b> – spre corpul care creează cîmpul (sensul forței de atracție);</li>
+            <li>vectorul <i class="m vec">g</i> în orice punct este orientat <b>de-a lungul liniei de cîmp</b>, spre centrul corpului;</li>
+            <li>unde liniile sînt <b>mai dese</b>, cîmpul este <b>mai intens</b>.</li>
+          </ul>
+        </div>
+        <p>
+          Pe o porțiune mică lîngă suprafața Pămîntului liniile sînt practic <b>paralele</b>, verticale, orientate în
+          jos, iar cîmpul este aproape uniform (fig. 1, c). Cîmpul gravitațional este <b>atotpătrunzător</b>: el pătrunde
+          prin orice substanță.
+        </p>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-linii" class="interactiv" data-w="620" data-h="560"></canvas>
+        <div class="controale">
+          <div class="control">
+            <button type="button" class="buton-mic" data-mod="0">a) vectori</button>
+            <button type="button" class="buton-mic" data-mod="1">b) linii de cîmp</button>
+            <button type="button" class="buton-mic" data-mod="2">c) lîngă suprafață</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Accelerația gravitațională = intensitatea la suprafață -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Cîmpul gravitațional la suprafața Pămîntului</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Din clasa a VII-a cunoașteți forța de greutate <span class="nw"><i class="m">G</i> = <i class="m">mg</i></span> (4),
+          unde <i class="m">g</i> este <b>accelerația gravitațională</b>. Conform legii atracției universale, asupra unui
+          corp cu masa <i class="m">m</i><sub>c</sub> aflat pe suprafața Pămîntului (masa <i class="m">M</i>, raza
+          <i class="m">R</i>) acționează forța
+          <span class="nw"><i class="m">F</i> = <i class="m">γ</i><i class="m">Mm</i><sub>c</sub>/<i class="m">R</i><sup>2</sup></span> (5).
+          Aceasta este chiar forța de greutate, <span class="nw"><i class="m">G</i> = <i class="m">F</i></span>, deci:
+        </p>
+        <div class="formula mica cu-nr">
+          <i>g</i> = <i>γ</i><span class="frac"><span><i>M</i></span><span><i>R</i><sup>2</sup></span></span>.<span class="nr">(6)</span>
+        </div>
+        <div class="retine">
+          Accelerația gravitațională <i class="m">g</i> exprimă <b>intensitatea cîmpului gravitațional la suprafața
+          Pămîntului</b>. În zona în care locuim <span class="nw"><b><i class="m">g</i> = 9,8 N/kg</b></span>.
+        </div>
+        <p>
+          Intensitatea oricărui cîmp gravitațional depinde de <b>masa corpului care îl creează</b> și de distanța pînă la
+          centrul lui. De aceea pe Lună și pe Marte aceeași persoană are altă greutate, deși masa ei nu se schimbă.
+        </p>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-planete" class="interactiv" data-w="640" data-h="580"></canvas>
+        <p class="indiciu">Faceți <b>clic pe desen</b>: Pămîntul → Luna → Marte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. La înălțimea h -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Intensitatea cîmpului la înălțimea <i class="m">h</i></h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Dacă un corp nu se află pe suprafața Pămîntului, ci la o înălțime oarecare <i class="m">h</i> deasupra lui,
+          distanța pînă la centrul Pămîntului este <span class="nw"><i class="m">R</i> + <i class="m">h</i></span>, iar
+          intensitatea cîmpului gravitațional este:
+        </p>
+        <div class="formula mica cu-nr">
+          <i>g</i> = <i>γ</i><span class="frac"><span><i>M</i></span><span>(<i>R</i> + <i>h</i>)<sup>2</sup></span></span>.<span class="nr">(7)</span>
+        </div>
+        <div class="retine">
+          Odată cu creșterea înălțimii <i class="m">h</i>, intensitatea cîmpului gravitațional <b>se micșorează</b>:
+          la <span class="nw"><i class="m">h</i> = <i class="m">R</i></span> ea este de 4 ori mai mică, la
+          <span class="nw"><i class="m">h</i> = 2<i class="m">R</i></span> – de 9 ori mai mică.
+        </div>
+        <div class="retine stiti">
+          Raza Pămîntului este de aproximativ <b>6400 km</b>. De aceea, pentru înălțimi de cîțiva kilometri (munți,
+          avioane) intensitatea cîmpului rămîne practic aceeași: <span class="nw"><i class="m">g</i> ≈ 9,8 N/kg</span>.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-inaltime" data-w="600" data-h="620"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Masa: măsură a inertității și a gravitației -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Masa inertă și masa gravitațională</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Din clasa a VII-a cunoașteți că masa caracterizează <b>inertitatea</b> corpului – proprietatea acestuia de a se
+          opune modificării vitezei.
+        </p>
+        <p>
+          În legea atracției universale corpurile se manifestă printr-o proprietate nouă – <b>atracția reciprocă</b>, iar
+          masa determină intensitatea atracției: corpurile cu mase mai mici se atrag cu o forță mai mică decît cele cu mase
+          mai mari, dacă se află la aceeași distanță.
+        </p>
+        <div class="retine definitie">
+          Masa corpului determinată după mărimea forței de atracție de alte corpuri este numită
+          <b><i>masă gravitațională</i></b>.
+        </div>
+        <div class="retine definitie">
+          Se numește <b><i>masă</i></b> mărimea fizică scalară ce caracterizează măsura proprietăților
+          <b>inerte</b> și <b>gravitaționale</b> ale corpurilor.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-mase" data-w="620" data-h="600"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Rețineți -->
+  <section class="slide lectie compact-text">
+    <p class="tema">§ 3 · Cîmpul gravitațional</p>
+    <h2>Rețineți</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <div class="retine mare">
+          <ul class="puncte">
+            <li>Orice corp cu masă creează în jurul său un <b>cîmp gravitațional</b> – formă de existență a materiei.</li>
+            <li><b>Intensitatea</b> <i class="m vec">g</i> = <i class="m vec">F</i>/<i class="m">m</i> este o mărime vectorială, se măsoară în <b>N/kg</b> și este orientată <b>spre centrul</b> corpului care creează cîmpul.</li>
+            <li><b>Liniile de cîmp</b> sînt îndreptate spre corp; cu cît sînt mai dese, cu atît cîmpul e mai intens.</li>
+            <li>Intensitatea scade cu <b>pătratul distanței</b> și crește cu <b>masa</b> corpului care creează cîmpul.</li>
+            <li>La suprafața Pămîntului intensitatea este egală cu accelerația gravitațională: <b><i class="m">g</i> = 9,8 N/kg</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-pamint-luna" data-w="640" data-h="600"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="animatii.js"></script>
+</body>
+</html>
