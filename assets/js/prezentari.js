@@ -86,6 +86,13 @@ window.PREZENTARI = {
       link: "prezentari/clasa-9/2-2-sistemul-solar/index.html",
       data: "2026-11-26"
     },
+    {
+      titlu: "§ 3. Cîmpul gravitațional",
+      capitol: "Capitolul 2. Interacțiuni prin cîmpuri",
+      descriere: "După proiectarea de lungă durată (lecția „Cîmpul gravitațional, liniile de forță, intensitatea cîmpului”): cîmpul ca formă a materiei, intensitatea g = F/m cu un corp de probă care se trage cu mouse-ul, liniile de cîmp (vectori, linii, lîngă suprafață), g pe Pămînt, Lună și Marte, g la înălțimea h, masa inertă și gravitațională, cîmpul Pămînt–Lună — cu animații.",
+      link: "prezentari/clasa-9/2-3-campul-gravitational/index.html",
+      data: "2026-12-17"
+    },
   ],
   "10": [
     {
