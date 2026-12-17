@@ -48,6 +48,13 @@ window.PREZENTARI = {
       data: "2026-12-04"
     },
     {
+      titlu: "2.5. Transformări reciproce ale lucrului și căldurii. Mașini termice",
+      capitol: "Capitolul 2. Fenomene termice",
+      descriere: "Calorimetrul cu palete (L = Q), exemple de transformări, tubul cu eter, gazul care împinge pistonul, mașina cu aburi și motorul cu ardere internă în patru timpi — cu animații.",
+      link: "prezentari/clasa-8/2-5-lucru-caldura-masini-termice/index.html",
+      data: "2026-12-17"
+    },
+    {
       titlu: "Test. Fenomene termice (o pagină)",
       capitol: "Capitolul 2. Fenomene termice",
       descriere: "Test grilă pe un singur ecran 16:9, temele 2.1–2.3: 14 itemi (8 × 1 p și 6 × 2 p = 20 de puncte) — noțiuni, unități, definiții: temperatura, energia internă, cantitatea de căldură, căldura specifică, capacitatea termică, topirea, vaporizarea. Butonul (sau tasta R) arată răspunsurile.",

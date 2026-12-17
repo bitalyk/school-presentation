@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2.5. Transformări reciproce ale lucrului și căldurii. Mașini termice — Fizică, clasa a 8-a</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/deck/deck.css">
+</head>
+<body data-inapoi="../../../clasa-8/index.html" data-inapoi-text="Clasa a 8-a">
+<main class="stage">
+
+  <!-- 1. Titlu -->
+  <section class="slide titlu" aria-label="Titlu">
+    <div class="banda">
+      <span class="cap">Capitolul</span><span class="cap-nr">2</span><span class="cap-titlu">FENOMENE TERMICE</span>
+    </div>
+    <div class="titlu-text">
+      <p class="tema-nr">Tema 2.5</p>
+      <h1 class="lung">Transformări reciproce ale lucrului și căldurii. Mașini&nbsp;termice</h1>
+      <p class="clasa">Fizică · Clasa a 8-a</p>
+    </div>
+    <canvas id="a-titlu" data-w="560" data-h="560" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- 2. Două moduri de modificare a energiei interne (fig. 2, 3) -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii</p>
+    <h2>Cum se poate modifica energia internă?</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          În procesele termice are loc schimbarea temperaturii corpurilor și, respectiv, modificarea
+          <b>energiei interne</b> a lor. Ca să nu se piardă căldura, corpurile se izolează termic – de exemplu, în
+          <b>termos</b> sau în <b>calorimetru</b>.
+        </p>
+        <p>
+          În două calorimetre identice se află apă la aceeași temperatură, de 20&nbsp;°C. În primul vas se introduce un
+          corp mai cald, de 30&nbsp;°C (fig. 2), iar în al doilea se rotesc niște palete (fig. 3).
+        </p>
+        <p>În ambele vase apa se încălzește – energia ei internă crește. Prin ce se deosebesc aceste două procese?</p>
+        <div class="retine">
+          <b class="titlu-retine">Energia internă a unui corp poate fi modificată în două moduri:</b>
+          <ul class="puncte">
+            <li>prin <b>transfer de căldură</b>;</li>
+            <li>prin <b>efectuarea lucrului mecanic</b> asupra corpului.</li>
+          </ul>
+        </div>
+        <div class="retine stiti">
+          Pereții termosului închid un spațiu din care s-a evacuat aerul. Un astfel de înveliș, aproape de nestrăbătut
+          pentru căldură, se numește <b>adiabatic</b> (în greacă <i>adiabatos</i> – „de nestrăbătut”).
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-calorimetre" data-w="660" data-h="600"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Lucrul mecanic se transformă în energie internă -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii</p>
+    <h2>Lucrul mecanic → energia internă</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Din clasa a VII-a cunoașteți că lucrul unei forțe constante este <span class="nw"><i class="m">L</i> = <i class="m">F</i> · <i class="m">d</i></span>,
+          iar un corp în mișcare sau ridicat la o înălțime are <b>energie mecanică</b>: cinetică
+          <span class="nw"><i class="m">E</i><sub>c</sub> = <i class="m">mv</i><sup>2</sup>/2</span> și potențială
+          <span class="nw"><i class="m">E</i><sub>p</sub> = <i class="m">mgh</i></span>. Lucrul mecanic și energia se măsoară în
+          <b>jouli (J)</b>.
+        </p>
+        <p>
+          Paletele, fixate de axul unui motor electric, rotindu-se în apă, o încălzesc datorită <b>forței de frecare</b>.
+          Lucrul efectuat de motor este <span class="nw"><i class="m">L</i> = <i class="m">P</i> · <i class="m">τ</i></span>, unde
+          <i class="m">P</i> este puterea motorului, iar <i class="m">τ</i> – timpul. Apa fiind izolată, tot acest lucru
+          mărește energia ei internă:
+        </p>
+        <div class="formula mica">
+          <i>L</i> = <i>U</i><sub>2</sub> − <i>U</i><sub>1</sub> = <i>Q</i> = <i>c</i> · <i>m</i> · Δ<i>t</i>
+        </div>
+        <div class="retine">
+          <b>Concluzie:</b> energia mecanică a motorului se transformă prin intermediul paletelor în
+          <b>energia internă a apei</b>.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-palete" data-w="640" data-h="540"></canvas>
+        <div class="controale">
+          <div class="control">
+            <button type="button" class="buton-mic principal" id="palete-start">▶ Pornește motorul</button>
+            <button type="button" class="buton-mic" id="palete-reset">↺ De la început</button>
+          </div>
+          <div class="control">
+            <label for="palete-p"><i class="m">P</i>:</label>
+            <input type="range" id="palete-p" min="50" max="200" step="50" value="100">
+            <output id="palete-p-val">100 W</output>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Exemple din viață -->
+  <section class="slide lectie compact-text mare-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii</p>
+    <h2>Lucrul mecanic încălzește corpurile</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>
+          Ori de câte ori un corp este frecat, lovit sau deformat de mai multe ori, se efectuează un lucru mecanic,
+          iar energia internă a corpului crește – <b>corpul se încălzește</b>.
+        </p>
+        <ul class="puncte">
+          <li>ne frecăm palmele când ne este frig;</li>
+          <li>fierăstrăul se încălzește când tăiem o bară de metal;</li>
+          <li>la o frânare bruscă anvelopele automobilului se încălzesc foarte mult;</li>
+          <li>sârma îndoită repede, ba într-o parte, ba în alta, se încălzește la locul îndoirii.</li>
+        </ul>
+        <div class="retine">
+          Un cuțit se încălzește și când îl ascuțim, și când îl ținem deasupra flăcării. Rezultatul e același, dar
+          modul diferă: în primul caz – prin <b>lucru mecanic</b>, în al doilea – prin <b>transfer de căldură</b>.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-exemple" class="interactiv" data-w="640" data-h="560"></canvas>
+        <p class="indiciu">Faceți <b>clic pe desen</b> pentru exemplul următor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Energia internă → lucru mecanic (fig. 4) -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii</p>
+    <h2>Energia internă → lucrul mecanic</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>În unele cazuri are loc procesul invers: energia internă (căldura <i class="m">Q</i>) se transformă în lucru mecanic <i class="m">L</i>.</p>
+        <div class="retine experiment">
+          <ul class="puncte">
+            <li>Fixați de un stativ un tub de alamă cu pereți subțiri (fig. 4).</li>
+            <li>Turnați în el puțin eter și astupați-l cu un dop de cauciuc.</li>
+            <li>Înfășurați tubul cu o sfoară și trageți repede sfoara ba într-o parte, ba în alta.</li>
+          </ul>
+        </div>
+        <p>
+          Prin frecare (lucru mecanic) tubul și eterul se încălzesc, eterul fierbe, iar vaporii lui, apăsând tot mai
+          puternic, <b>aruncă dopul</b> – vaporii efectuează un lucru mecanic.
+        </p>
+        <div class="retine">
+          Aici transformările au loc de două ori: <b>lucrul mecanic → energia internă</b> a eterului (încălzirea), apoi
+          <b>energia internă → lucrul mecanic</b> (dopul este aruncat).
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-tub" data-w="600" data-h="600"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gazul efectuează lucru la dilatare (fig. 5) -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii</p>
+    <h2>Gazul efectuează lucru mecanic</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>În ce condiții se poate efectua un lucru mecanic pe seama energiei interne a unui corp?</p>
+        <p>
+          Fie un gaz într-un cilindru cu piston (fig. 5). Dacă presiunea gazului este mai mare decât presiunea
+          atmosferică, moleculele, lovind pistonul, îl <b>deplasează</b>. Gazul se dilată, iar forța cu care el apasă pe
+          piston are <b>același sens ca deplasarea</b> – ea efectuează un lucru pozitiv.
+        </p>
+        <p>
+          Lovind pistonul care se îndepărtează, moleculele își micșorează viteza – <b>gazul se răcește</b>, energia lui
+          internă scade.
+        </p>
+        <div class="retine">
+          Gazul efectuează un lucru mecanic la dilatare <b>din contul energiei sale interne</b>.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-piston" data-w="600" data-h="560"></canvas>
+        <div class="controale">
+          <div class="control">
+            <button type="button" class="buton-mic principal" id="piston-elibereaza">Eliberează pistonul</button>
+            <button type="button" class="buton-mic" id="piston-reset">↺ De la început</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Motorul termic -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Mașini termice</p>
+    <h2>Motorul termic</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <p>Utilizarea căldurii obținute la arderea combustibililor pentru a efectua lucru mecanic l-a preocupat pe om în ultimele secole.</p>
+        <div class="retine definitie">
+          Mașina în care căldura degajată la arderea combustibilului se transformă în lucru mecanic se numește
+          <b><i>motor termic</i></b>.
+        </div>
+        <p>Căldura primită de motorul termic poate fi obținută:</p>
+        <ul class="puncte">
+          <li>prin transformarea apei în <b>aburi</b> și folosirea energiei lor interne;</li>
+          <li>prin <b>arderea directă</b> a combustibilului și folosirea energiei interne a gazelor formate la ardere.</li>
+        </ul>
+        <div class="retine stiti">
+          Primele mașini termice, de la începutul sec. al XVIII-lea, foloseau presiunea aburilor obținuți la încălzirea
+          apei prin arderea cărbunelui sau a lemnului – <b>mașini cu aburi</b>. Erau voluminoase, grele și ineficiente.
+          Mașinile moderne ard direct benzina sau motorina.
+        </div>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-abur" data-w="660" data-h="560"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Motorul în patru timpi (fig. 6) -->
+  <section class="slide lectie compact-text">
+    <p class="tema">2.5 · Mașini termice</p>
+    <h2>Motorul cu ardere internă în patru timpi</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <ol class="puncte timpi">
+          <li><b>I. Admisia:</b> pistonul coboară, iar prin supapa de admisie <b>A</b> intră amestecul de aer cu vapori de benzină (supapa <b>B</b> e închisă).</li>
+          <li><b>II. Compresiunea:</b> pistonul urcă și comprimă amestecul (supapele A și B sunt închise).</li>
+          <li><b>III. Aprinderea și expansiunea:</b> scânteia bujiei aprinde amestecul; gazele formate la ardere împing pistonul în jos. <b>Numai în acest timp se efectuează lucru mecanic.</b></li>
+          <li><b>IV. Evacuarea:</b> pistonul urcă și împinge gazele afară prin supapa de evacuare <b>B</b>.</li>
+        </ol>
+        <p>
+          Prin <b>bielă și manivelă</b> mișcarea de du-te-vino a pistonului devine mișcare de rotație a arborelui. Pentru o
+          rotație uniformă se cuplează mai mulți cilindri (4, 6, 8 sau 12). Combustibilul arde în interiorul motorului –
+          de aceea el se numește <b>motor cu ardere internă</b>. Un alt motor cu ardere internă este <b>motorul Diesel</b>,
+          care folosește motorina.
+        </p>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-motor" data-w="560" data-h="600"></canvas>
+        <div class="controale">
+          <div class="control">
+            <button type="button" class="buton-mic" data-timp="0">I</button>
+            <button type="button" class="buton-mic" data-timp="1">II</button>
+            <button type="button" class="buton-mic" data-timp="2">III</button>
+            <button type="button" class="buton-mic" data-timp="3">IV</button>
+            <button type="button" class="buton-mic principal" id="motor-auto">▶ Tot ciclul</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Rețineți -->
+  <section class="slide lectie compact-text mare-text">
+    <p class="tema">2.5 · Transformări reciproce ale lucrului și căldurii. Mașini termice</p>
+    <h2>Rețineți</h2>
+    <div class="coloane">
+      <div class="col-text">
+        <div class="retine mare">
+          <ul class="puncte">
+            <li>Energia internă se modifică prin <b>transfer de căldură</b> sau prin <b>efectuarea lucrului mecanic</b>.</li>
+            <li>Lucrul mecanic se poate transforma în energie internă (frecarea, lovirea, deformarea) și invers.</li>
+            <li>Gazul efectuează lucru mecanic la dilatare <b>din contul energiei sale interne</b>.</li>
+            <li><b>Motorul termic</b> transformă căldura degajată la arderea combustibilului în lucru mecanic.</li>
+            <li>Motorul cu ardere internă lucrează în <b>4 timpi</b>: admisia, compresiunea, aprinderea și expansiunea, evacuarea.</li>
+          </ul>
+        </div>
+        <p><b>Verifică-te:</b> De ce se încălzesc anvelopele la o frânare bruscă? Ce transformări și în ce ordine au loc?</p>
+      </div>
+      <div class="col-vis">
+        <canvas id="a-lant" data-w="620" data-h="580"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../../../assets/deck/deck.js"></script>
+<script src="animatii.js"></script>
+</body>
+</html>
